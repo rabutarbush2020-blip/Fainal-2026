@@ -1391,7 +1391,7 @@ function deviceId(){
   if(!d){ d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); store.set('galDev',d); }
   return d;
 }
-async function pingVisit(){ try{ if(new URLSearchParams(location.search).get('me')==='1'){ store.set('galMe','1'); await sb.rpc('gallery_visit_forget',{p_dev:deviceId()}); } if(store.get('galMe')==='1') return; await sb.rpc('gallery_visit_ping',{p_dev:deviceId()}); }catch(_){} }
+async function pingVisit(){ try{ if(new URLSearchParams(location.search).get('me')==='1'){ store.set('galMe','1'); await sb.rpc('gallery_visit_forget',{p_dev:deviceId()}); } if(store.get('galMe')==='1') return; const u=navigator.userAgent||''; const kind=(/iPad|Tablet/i.test(u)||(/Android/i.test(u)&&!/Mobile/i.test(u)))?'tablet':(/Mobi|iPhone|iPod|Android/i.test(u)?'phone':'computer'); await sb.rpc('gallery_visit_ping',{p_dev:deviceId(),p_kind:kind}); }catch(_){} }
 
 const fmtDay=d=>new Date(d+'T00:00:00').toLocaleDateString('ar-QA',{weekday:'short',day:'numeric',month:'short'});
 const num=n=>Number(n||0).toLocaleString('ar-QA');

@@ -957,8 +957,10 @@ function admRender(){
     rpc('gallery_visits_stats',{p_pass:ADM.pass}).then(s=>{s=s||{};const days=s.by_day||[];
       const card=(n,l)=>'<div class="it" style="flex-direction:column;align-items:flex-start;gap:2px"><b style="font-size:26px;min-width:0">'+AR(n||0)+'</b><small>'+l+'</small></div>';
       $('#vStats').innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0">'+card(s.devices_total,'جهازاً منذ البداية')+card(s.visits_total,'مرة فُتح فيها')+card(s.devices_7d,'جهازاً آخر ٧ أيام')+card(s.devices_today,'جهازاً اليوم')+'</div>'+
+        (()=>{const k=s.by_kind||{},row=(key,lab)=>k[key]?'<span class="tag">'+lab+': '+AR(k[key].devices)+' جهاز · '+AR(k[key].opens)+' مرة</span>':'';
+          return '<div class="btns" style="margin:0 0 10px">'+row('phone','هاتف')+row('computer','حاسوب')+row('tablet','جهاز لوحي')+row('unknown','غير معروف (قبل ٢٩ نوفمبر)')+'</div>'})()+
         (s.last_visit?'<p class="note">آخر زيارة: '+new Date(s.last_visit).toLocaleString('ar-QA')+'</p>':'')+
-        '<div class="lst">'+days.map(x=>'<div class="it"><b style="min-width:120px">'+new Date(x.day+'T00:00:00').toLocaleDateString('ar-QA',{weekday:'long',day:'numeric',month:'long'})+'</b><span class="tag">'+AR(x.devices)+' جهاز</span><span class="tag">'+AR(x.opens)+' مرة</span></div>').join('')+'</div>'})
+        '<div class="lst">'+days.map(x=>'<div class="it"><b style="min-width:120px">'+new Date(x.day+'T00:00:00').toLocaleDateString('ar-QA',{weekday:'long',day:'numeric',month:'long'})+'</b><span class="tag">'+AR(x.devices)+' جهاز</span><span class="tag">'+AR(x.opens)+' مرة</span>'+(x.phone?'<span class="tag">هاتف '+AR(x.phone)+'</span>':'')+(x.computer?'<span class="tag">حاسوب '+AR(x.computer)+'</span>':'')+(x.tablet?'<span class="tag">لوحي '+AR(x.tablet)+'</span>':'')+'</div>').join('')+'</div>'})
       .catch(e=>{$('#vStats').textContent=errMsg(e)});
   }else if(ADM.tab==='codes'){
     const ws={};(d.words||[]).forEach(w=>ws[w.org]=w);
@@ -1158,6 +1160,9 @@ async function reload(){
    }catch(e){toast('الرابط غير صالح أو انتهت صلاحيته. اطلب رابطاً جديداً من المشرفة الأكاديمية.',5000)}}}
 })();
 
+/* device type only (phone / tablet / computer) — nothing personal */
+function devKind(){const u=navigator.userAgent||'';if(/iPad|Tablet/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)||(/Android/i.test(u)&&!/Mobile/i.test(u)))return'tablet';
+  if(/Mobi|iPhone|iPod|Android/i.test(u))return'phone';return'computer'}
 /* ===== visit counter: random device id only, no personal data. ?me=1 marks this device as the owner's and erases its past visits ===== */
 async function visitPing(){
   try{
@@ -1168,7 +1173,7 @@ async function visitPing(){
       toast('تم: زياراتك من هذا الجهاز لن تُحسب بعد الآن.',4000);
     }
     if(localStorage.getItem('galMe')==='1')return;
-    await rpc('gallery_visit_ping',{p_dev:d});
+    await rpc('gallery_visit_ping',{p_dev:d,p_kind:devKind()});
   }catch(e){}
 }
 </script>

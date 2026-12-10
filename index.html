@@ -1132,10 +1132,10 @@ function openLead(who){
   $('#lGo').onclick=go;$('#lCode').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#lCode').focus(),60);
 }
 function leadForm(who,code,H){UPCTX={type:'lead',who,code};
-  const W=WHO[who],NH=Object.assign({},H),ROLE={head:'رئيس قسم العلوم الاجتماعية',coord:'منسق التدريب الميداني'}[who];
+  const W=WHO[who],NH=Object.assign({},H),ROLE={head:'رئيس قسم العلوم الاجتماعية',coord:'منسق التدريب الميداني'}[who],NAME={head:'د. محمد فرج رحيل',coord:'د. ماجدي محفوظ'}[who];
   $('#menBody').innerHTML='<div class="f">'+
-    '<p class="note" style="margin:0">يُرجى كتابة الاسم، ثم كتابة الكلمة <b>أو</b> رفع فيديو، ثم الضغط على «حفظ ونشر».</p>'+
-    '<label>الاسم<input id="lName" maxlength="80" placeholder="مثال: د. ..." value="'+esc(H.name||'')+'"></label>'+
+    '<p style="margin:0;font-weight:700">'+esc(NAME)+' — '+esc(ROLE)+'</p>'+
+    '<p class="note" style="margin:0">يُرجى كتابة الكلمة <b>أو</b> رفع فيديو، ثم الضغط على «حفظ ونشر».</p>'+
     '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend class="note">كلمة مكتوبة (يمكن كتابتها هنا أو لصقها)</legend><textarea id="lBody" rows="7" style="width:100%">'+esc(H.body||'')+'</textarea></fieldset>'+
     '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px" class="f"><legend class="note">كلمة فيديو</legend>'+
       '<input type="file" id="lVid" accept="video/mp4,video/webm,video/quicktime" hidden><div class="btns" style="margin:0;align-items:center"><button type="button" class="b" id="lVidPick">+ اختيار فيديو</button><small class="note" id="lVidN"></small></div><small class="note">حتى ٨٠ م.ب، من الجهاز أو الهاتف.</small>'+
@@ -1150,7 +1150,7 @@ function leadForm(who,code,H){UPCTX={type:'lead',who,code};
   up('lVid','video',80e6);$('#lVidPick').onclick=()=>$('#lVid').click();
   $('#lVidDel').onclick=()=>{NH.video=NH.poster=NH.captions='';st8()};
   $('#lSave').onclick=async()=>{const m=$('#lMsg2');
-    Object.assign(NH,{name:$('#lName').value.trim(),role:ROLE,title_line:H.title_line||W.title,body:$('#lBody').value.trim(),published:$('#lPub').checked});
+    Object.assign(NH,{name:NAME,role:ROLE,title_line:H.title_line||W.title,body:$('#lBody').value.trim(),published:$('#lPub').checked});
     if(NH.published&&!NH.body&&!NH.video&&!NH.audio){m.className='msg err';m.textContent='اكتب الكلمة أو ارفع فيديو قبل النشر.';return}
     m.className='msg';m.textContent='جارٍ الحفظ…';
     try{await rpc('book_lead_save',{p_who:who,p_code:code,p_payload:NH});m.className='msg ok';m.textContent='حُفظت الكلمة وظهرت في المعرض.';

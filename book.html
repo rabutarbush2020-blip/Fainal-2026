@@ -423,7 +423,7 @@ function pageHTML(p,src){
       h+='<div class="ab empty"><p>'+(MENTOR_SELF?'لم تُنشر كلمة الأخصائيات الاجتماعيات بعد.<br>يمكن أن تكون مكتوبة أو صوتية.':'ستُنشر كلمة الأخصائيات الاجتماعيات هنا قريباً.')+'</p>'+(MENTOR_SELF?'<button class="btnm" data-act="mentor" data-org="'+esc(x.org)+'">أضف الكلمة — كتابةً أو صوتاً</button>':'')+'</div>';
     }
   }else if(x.t==='filler'){
-    h+='<div class="ab center" style="top:360px;font:400 30px Amiri,serif;color:#B8933F">✦</div><div class="ab center ink" style="top:410px;font:400 20px/1.9 Amiri,serif;color:#6A5F63">التعلّم في الميدان يبدأ من الإصغاء</div>';
+    // blank page: keeps the page count even, no text
   }else if(x.t==='end'){
     h+='<div class="ab lab ink">الخاتمة</div>'+emblemSVG()+'<div class="ab oname ink" style="top:310px">شكراً لشركائنا في الميدان</div><div class="ab obio ink">هذا المعرض حصيلة شراكة بين القسم والمؤسسات التدريبية، وثمرة جهد طالبات قدّمن خدماتهن المهنية لعملاء هذه المؤسسات. شكراً جزيلاً للمشرفات ولفريق العمل في كل مؤسسة على توجيه الطالبات.</div><div class="ab center" style="top:662px;font:500 14px \'IBM Plex Sans Arabic\';color:#6A5F63">قسم العلوم الاجتماعية · كلية الآداب والعلوم · جامعة قطر</div>';
   }
@@ -476,7 +476,7 @@ function drawPage(g,p,redraw){
       if(w.sig_url){const o=loadImg(w.sig_url,redraw);if(o&&o.ready){const im=o.img,s=Math.min(220/im.naturalWidth,66/im.naturalHeight);g.globalCompositeOperation='multiply';g.drawImage(im,163-im.naturalWidth*s/2,676,im.naturalWidth*s,im.naturalHeight*s);g.globalCompositeOperation='source-over'}}
       else{g.font='400 32px "Aref Ruqaa"';g.fillStyle='#7E1532';g.textAlign='center';g.fillText(w.sig_text||w.name||'',163,680)}}
     }else{g.font='400 17px "IBM Plex Sans Arabic"';g.fillStyle='#6A5F63';txt(g,'ستُنشر كلمة الأخصائيات الاجتماعيات هنا قريباً.',300,300,460,30,3,'center')}
-  }else if(x.t==='filler'){g.textAlign='center';g.font='400 30px Amiri';g.fillStyle='#B8933F';g.fillText('✦',300,360);g.font='400 20px Amiri';g.fillStyle='#6A5F63';g.fillText('التعلّم في الميدان يبدأ من الإصغاء',300,414)}
+  }else if(x.t==='filler'){}
   g.font=F.sm;g.fillStyle='#6A5F63';g.textAlign='center';g.fillText(AR(p+1),300,798);
   g.restore();
 }
@@ -1134,15 +1134,15 @@ function openLead(who){
 function leadForm(who,code,H){UPCTX={type:'lead',who,code};
   const W=WHO[who],NH=Object.assign({},H),ROLE={head:'رئيس قسم العلوم الاجتماعية',coord:'منسق التدريب الميداني'}[who];
   $('#menBody').innerHTML='<div class="f">'+
-    '<p class="note" style="margin:0">اكتب اسمك، ثم الكلمة مكتوبةً <b>أو</b> ارفع فيديو، واضغط «حفظ ونشر».</p>'+
+    '<p class="note" style="margin:0">يُرجى كتابة الاسم، ثم كتابة الكلمة <b>أو</b> رفع فيديو، ثم الضغط على «حفظ ونشر».</p>'+
     '<label>الاسم<input id="lName" maxlength="80" placeholder="مثال: د. ..." value="'+esc(H.name||'')+'"></label>'+
-    '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend class="note">كلمة مكتوبة (اكتبها هنا أو الصقها)</legend><textarea id="lBody" rows="7" style="width:100%">'+esc(H.body||'')+'</textarea></fieldset>'+
+    '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend class="note">كلمة مكتوبة (يمكن كتابتها هنا أو لصقها)</legend><textarea id="lBody" rows="7" style="width:100%">'+esc(H.body||'')+'</textarea></fieldset>'+
     '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px" class="f"><legend class="note">كلمة فيديو</legend>'+
       '<input type="file" id="lVid" accept="video/mp4,video/webm,video/quicktime" hidden><div class="btns" style="margin:0;align-items:center"><button type="button" class="b" id="lVidPick">+ اختيار فيديو</button><small class="note" id="lVidN"></small></div><small class="note">حتى ٨٠ م.ب، من الجهاز أو الهاتف.</small>'+
       '<div id="lVidP"></div><div class="btns" style="margin:0"><button type="button" class="b d" id="lVidDel">حذف الفيديو</button></div></fieldset>'+
     '<label class="note"><input type="checkbox" id="lPub" '+(H.published!==false?'checked':'')+'> تظهر للزوار</label>'+
     '<div class="msg" id="lMsg2" aria-live="polite"></div><div class="btns"><button class="b p" id="lSave">حفظ ونشر</button></div></div>';
-  const st8=()=>{$('#lVidN').textContent=NH.video?'مرفوع ✓':'لم يُرفع فيديو';
+  const st8=()=>{$('#lVidN').textContent=NH.video?'تم رفع الفيديو ✓':'';
     $('#lVidDel').style.display=NH.video?'':'none';$('#lVidP').innerHTML=NH.video?'<video controls playsinline preload="metadata" src="'+esc(NH.video)+'" style="width:100%;max-height:240px;background:#000;border-radius:8px"></video>':''};
   const up=(id,key,max)=>{$('#'+id).onchange=async e=>{const f=e.target.files[0];if(!f)return;if(max&&f.size>max){toast('الملف أكبر من المسموح ('+AR(Math.round(max/1e6))+' م.ب)',4000);e.target.value='';return}
     const n=$('#'+id+'N');n.textContent='جارٍ الرفع… قد يستغرق الفيديو دقيقة';$('#lSave').disabled=true;

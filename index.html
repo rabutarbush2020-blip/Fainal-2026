@@ -335,7 +335,7 @@ function firstImage(a){const m=(a.media||[]).find(x=>x&&x.type!=='video'&&x.src)
 let DATA=null,PAGES=[],ORG_START={},L=0;
 const WHO={
   head:{label:'كلمة الافتتاح',title:'كلمة رئيس قسم العلوم الاجتماعية',empty:'ستُنشر كلمة رئيس القسم هنا قريباً.',row:'كلمة رئيس القسم'},
-  coord:{label:'كلمة منسق البرنامج',title:'كلمة منسق برنامج الخدمة الاجتماعية',empty:'ستُنشر كلمة منسق البرنامج هنا قريباً.',row:'كلمة منسق البرنامج'},
+  coord:{label:'كلمة منسق التدريب الميداني',title:'كلمة منسق التدريب الميداني',empty:'ستُنشر كلمة منسق التدريب الميداني هنا قريباً.',row:'كلمة منسق التدريب الميداني'},
   acad:{label:'كلمة المشرفة الأكاديمية',title:'كلمة المشرفة الأكاديمية',empty:'ستُنشر كلمة المشرفة الأكاديمية هنا قريباً.',row:'كلمة المشرفة الأكاديمية'}};
 function headOK(who){const h=DATA&&DATA[who||'head'];return !!(h&&h.published!==false&&(h.body||h.video||h.audio))}
 const SW={label:'كلمة الطالبات',title:'كلمة طالبات التدريب الميداني',empty:'ستُنشر كلمة الطالبات للمؤسسة هنا قريباً.',row:'كلمة الطالبات',sig:'طالبات التدريب الميداني'};
@@ -350,7 +350,6 @@ function buildPages(){
   (DATA.orgs||[]).forEach(o=>{
     const list=(DATA.activities||[]).filter(a=>a.org===o.org);
     if(!list.length&&!words[o.org])return; // listed in the index only, wing appears once content exists
-    if(P.length%2)P.push({t:'filler'});
     ORG_START[o.org]=P.length;
     P.push({t:'org',org:o.org,bio:o.bio,demo:o.is_demo,count:list.length});
     for(let i=0;i<list.length;i+=4)P.push({t:'gallery',org:o.org,items:list.slice(i,i+4),pi:i/4+1,pn:Math.ceil(list.length/4)});
@@ -773,7 +772,7 @@ function afterChange(moving){
   document.querySelectorAll('#tocList button').forEach(b=>{const p=+b.dataset.page;b.classList.toggle('cur',b.dataset.org?!!(cur&&cur.org===b.dataset.org):spreadOfPage(p)===k)});
 }
 function buildToc(){
-  let h='<li><button data-page="0"><b>كلمة رئيس القسم</b><small>'+AR(1)+'</small></button></li><li><button data-page="1"><b>كلمة منسق البرنامج</b><small>'+AR(2)+'</small></button></li><li><button data-page="2"><b>فهرس المؤسسات</b><small>'+AR(3)+'</small></button></li>';
+  let h='<li><button data-page="0"><b>كلمة رئيس القسم</b><small>'+AR(1)+'</small></button></li><li><button data-page="1"><b>كلمة منسق التدريب الميداني</b><small>'+AR(2)+'</small></button></li><li><button data-page="2"><b>فهرس المؤسسات</b><small>'+AR(3)+'</small></button></li>';
   (DATA.orgs||[]).filter(o=>ORG_START[o.org]!=null).forEach(o=>{h+='<li><button data-page="'+ORG_START[o.org]+'" data-org="'+esc(o.org)+'"><b>'+esc(o.org)+'</b><small>'+AR(ORG_START[o.org]+1)+'</small></button></li>'});
   h+='<li><button data-page="'+(PAGES.length-1)+'"><b>الخاتمة</b><small>'+AR(PAGES.length)+'</small></button></li>';
   $('#tocList').innerHTML=h;
@@ -1021,7 +1020,7 @@ function openAdmin(){openOv('admOv');if(ADM.pass){UPCTX={type:'admin',pass:ADM.p
 async function admLoad(){try{ADM.d=await rpc('book_admin_get',{p_pass:ADM.pass});admRender()}catch(e){toast(errMsg(e))}}
 async function admCall(fn,args,okMsg){try{const r=await rpc(fn,Object.assign({p_pass:ADM.pass},args));if(okMsg)toast(okMsg);await admLoad();await reload();return r}catch(e){toast(errMsg(e),4000);throw e}}
 function admRender(){
-  const d=ADM.d,tabs=[['review','بانتظار المراجعة'],['acts','الأنشطة'],['acads','المشرفون الأكاديميون'],['orgs','المؤسسات'],['head','كلمة رئيس القسم'],['coord','كلمة منسق البرنامج'],['students','كلمة الطالبات للمؤسسات'],['codes','رموز الأخصائيات'],['visits','الزيارات'],['demo','المحتوى التجريبي']];
+  const d=ADM.d,tabs=[['review','بانتظار المراجعة'],['acts','الأنشطة'],['acads','المشرفون الأكاديميون'],['orgs','المؤسسات'],['head','كلمة رئيس القسم'],['coord','كلمة منسق التدريب الميداني'],['students','كلمة الطالبات للمؤسسات'],['codes','رموز الأخصائيات'],['visits','الزيارات'],['demo','المحتوى التجريبي']];
   $('#admBody').innerHTML='<div class="tabs" role="tablist">'+tabs.map(t=>'<button role="tab" data-tab="'+t[0]+'" class="'+(ADM.tab===t[0]?'on':'')+'" aria-selected="'+(ADM.tab===t[0])+'">'+t[1]+'</button>').join('')+'</div><div id="admTab"></div>';
   $('#admBody .tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){ADM.tab=b.dataset.tab;ADM.edit=null;admRender()}};
   const T=$('#admTab'),orgNames=(d.orgs||[]).map(o=>o.org);
@@ -1120,7 +1119,7 @@ function admActForm(T,a,orgNames){
 }
 
 /* ===== head of department / coordinator upload their own word with a personal code ===== */
-const LEAD={head:{btn:'لرئيس القسم: إضافة الكلمة أو تعديلها'},coord:{btn:'لمنسق البرنامج: إضافة الكلمة أو تعديلها'}};
+const LEAD={head:{btn:'لرئيس القسم: إضافة الكلمة أو تعديلها'},coord:{btn:'لمنسق التدريب الميداني: إضافة الكلمة أو تعديلها'}};
 function openLead(who){
   const W=WHO[who];$('#menTtl').textContent=W.row;$('#menOv header small').textContent='رفع الكلمة';
   const saved=sget('lcode:'+who);
@@ -1133,26 +1132,25 @@ function openLead(who){
   $('#lGo').onclick=go;$('#lCode').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#lCode').focus(),60);
 }
 function leadForm(who,code,H){UPCTX={type:'lead',who,code};
-  const W=WHO[who],NH=Object.assign({},H);
+  const W=WHO[who],NH=Object.assign({},H),ROLE={head:'رئيس قسم العلوم الاجتماعية',coord:'منسق التدريب الميداني'}[who];
   $('#menBody').innerHTML='<div class="f">'+
-    '<div class="row2"><label>الاسم<input id="lName" maxlength="80" value="'+esc(H.name||'')+'"></label><label>الصفة<input id="lRole" maxlength="120" value="'+esc(H.role||'')+'"></label></div>'+
-    '<label>عنوان الصفحة<input id="lTitle" maxlength="120" value="'+esc(H.title_line||W.title)+'"></label>'+
-    '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend class="note">كلمة مكتوبة</legend><textarea id="lBody" rows="6" style="width:100%">'+esc(H.body||'')+'</textarea></fieldset>'+
+    '<p class="note" style="margin:0">اكتب اسمك، ثم الكلمة مكتوبةً <b>أو</b> ارفع فيديو، واضغط «حفظ ونشر».</p>'+
+    '<label>الاسم<input id="lName" maxlength="80" placeholder="مثال: د. ..." value="'+esc(H.name||'')+'"></label>'+
+    '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend class="note">كلمة مكتوبة (اكتبها هنا أو الصقها)</legend><textarea id="lBody" rows="7" style="width:100%">'+esc(H.body||'')+'</textarea></fieldset>'+
     '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px" class="f"><legend class="note">كلمة فيديو</legend>'+
-      '<div class="row2"><label>الفيديو (MP4 حتى ٨٠ م.ب)<input type="file" id="lVid" accept="video/mp4,video/webm,video/quicktime"><small class="note" id="lVidN"></small></label><label>صورة غلاف (اختياري)<input type="file" id="lPos" accept="image/*"><small class="note" id="lPosN"></small></label></div>'+
-      '<label>ملف ترجمة نصية ‎.vtt (اختياري)<input type="file" id="lCap" accept=".vtt,text/vtt"><small class="note" id="lCapN"></small></label>'+
+      '<input type="file" id="lVid" accept="video/mp4,video/webm,video/quicktime" hidden><div class="btns" style="margin:0;align-items:center"><button type="button" class="b" id="lVidPick">+ اختيار فيديو</button><small class="note" id="lVidN"></small></div><small class="note">حتى ٨٠ م.ب، من الجهاز أو الهاتف.</small>'+
       '<div id="lVidP"></div><div class="btns" style="margin:0"><button type="button" class="b d" id="lVidDel">حذف الفيديو</button></div></fieldset>'+
     '<label class="note"><input type="checkbox" id="lPub" '+(H.published!==false?'checked':'')+'> تظهر للزوار</label>'+
     '<div class="msg" id="lMsg2" aria-live="polite"></div><div class="btns"><button class="b p" id="lSave">حفظ ونشر</button></div></div>';
-  const st8=()=>{$('#lVidN').textContent=NH.video?'مرفوع ✓':'لا يوجد';$('#lPosN').textContent=NH.poster?'مرفوعة ✓':'لا يوجد';$('#lCapN').textContent=NH.captions?'مرفوع ✓':'لا يوجد';
+  const st8=()=>{$('#lVidN').textContent=NH.video?'مرفوع ✓':'لم يُرفع فيديو';
     $('#lVidDel').style.display=NH.video?'':'none';$('#lVidP').innerHTML=NH.video?'<video controls playsinline preload="metadata" src="'+esc(NH.video)+'" style="width:100%;max-height:240px;background:#000;border-radius:8px"></video>':''};
   const up=(id,key,max)=>{$('#'+id).onchange=async e=>{const f=e.target.files[0];if(!f)return;if(max&&f.size>max){toast('الملف أكبر من المسموح ('+AR(Math.round(max/1e6))+' م.ب)',4000);e.target.value='';return}
     const n=$('#'+id+'N');n.textContent='جارٍ الرفع… قد يستغرق الفيديو دقيقة';$('#lSave').disabled=true;
     try{NH[key]=await upload(f,'head');n.textContent='رُفع ✓';st8()}catch(er){n.textContent=errMsg(er)}finally{$('#lSave').disabled=false;e.target.value=''}}};
-  up('lVid','video',80e6);up('lPos','poster',8e6);up('lCap','captions',1e6);
+  up('lVid','video',80e6);$('#lVidPick').onclick=()=>$('#lVid').click();
   $('#lVidDel').onclick=()=>{NH.video=NH.poster=NH.captions='';st8()};
   $('#lSave').onclick=async()=>{const m=$('#lMsg2');
-    Object.assign(NH,{name:$('#lName').value.trim(),role:$('#lRole').value.trim(),title_line:$('#lTitle').value.trim(),body:$('#lBody').value.trim(),published:$('#lPub').checked});
+    Object.assign(NH,{name:$('#lName').value.trim(),role:ROLE,title_line:H.title_line||W.title,body:$('#lBody').value.trim(),published:$('#lPub').checked});
     if(NH.published&&!NH.body&&!NH.video&&!NH.audio){m.className='msg err';m.textContent='اكتب الكلمة أو ارفع فيديو قبل النشر.';return}
     m.className='msg';m.textContent='جارٍ الحفظ…';
     try{await rpc('book_lead_save',{p_who:who,p_code:code,p_payload:NH});m.className='msg ok';m.textContent='حُفظت الكلمة وظهرت في المعرض.';

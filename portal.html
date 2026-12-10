@@ -175,6 +175,15 @@ footer .sp{margin-inline-start:auto}
 @keyframes hlUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:700px){.hl-ring{left:-220px;top:-140px;opacity:.16}.hl-g1{display:none}}
 @media (prefers-reduced-motion:reduce){.hl-ring,.hero h1,.hero p,.hero .cta{animation:none}.hl-pat,.hl-g1{transform:none}}
+
+/* cas-lockup: QU + College of Arts and Sciences, as on the poster */
+.cas-lockup{display:inline-flex;flex-direction:column;align-items:flex-end;gap:7px;background:#fff;border-radius:16px;padding:14px 20px 13px;margin:0 0 26px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:hlUp .9s cubic-bezier(.2,.7,.2,1) both}
+.cas-lockup img{display:block;width:clamp(170px,26vw,250px);height:auto}
+.cas-lockup hr{width:100%;border:0;border-top:1.5px solid #8A1538;margin:2px 0 1px}
+.cas-lockup b{font:700 clamp(14px,1.7vw,17px)/1.2 var(--display);color:#8A1538}
+.cas-lockup small{font:600 clamp(8.5px,1vw,10.5px)/1 "IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:.06em;color:#8A1538}
+.foot-logo{display:inline-block;background:#fff;border-radius:10px;padding:8px 12px;margin-bottom:10px}.foot-logo img{display:block;width:150px;height:auto}
+@media (prefers-reduced-motion:reduce){.cas-lockup{animation:none}}
 /* ios-no-zoom: iPhone Safari zooms into fields under 16px */
 @supports (-webkit-touch-callout:none){input,textarea,select{font-size:16px!important}}
 </style>
@@ -185,7 +194,8 @@ footer .sp{margin-inline-start:auto}
 <header class="hero">
   <div class="hero-layers" aria-hidden="true"><i class="hl-pat"></i><i class="hl-ring"></i><i class="hl-glow hl-g1"></i><i class="hl-glow hl-g2"></i><i class="hl-grain"></i><i class="hl-line"></i></div>
   <div class="wrap">
-    <div class="eyebrow">قسم العلوم الاجتماعية · جامعة قطر</div>
+    <div class="cas-lockup" role="img" aria-label="جامعة قطر · كلية الآداب والعلوم"><img src="qu-logo.png" alt="" width="900" height="202"><hr><b>كلية الآداب والعلوم</b><small>COLLEGE OF ARTS AND SCIENCES</small></div>
+    <div class="eyebrow">قسم العلوم الاجتماعية · كلية الآداب والعلوم</div>
     <h1>معرض إنجازات <em>التدريب الميداني</em></h1>
     <div class="eyebrow" style="margin-top:-6px">خريف ٢٠٢٦</div>
     <p>معرض افتراضي يوثّق ما نفّذته طالبات التدريب الميداني من برامج وقائية وعلاجية وتنموية في مؤسساتهن التدريبية.</p>

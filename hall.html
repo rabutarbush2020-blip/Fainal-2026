@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>المعرض الافتراضي للتدريب الميداني</title>
+<title>قاعة علم النفس · معرض إنجازات التدريب الميداني</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -269,8 +269,8 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 <div id="loader">
   <div class="ld-inner">
     <div class="ld-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="34" rx="3"/><path d="M6 46h52M20 46v6M44 46v6M18 22h12M18 30h20"/></svg></div>
-    <div class="ld-title">المعرض الافتراضي للتدريب الميداني</div>
-    <div class="ld-sub">قسم العلوم الاجتماعية · جامعة قطر</div>
+    <div class="ld-title">قاعة علم النفس · معرض إنجازات التدريب الميداني</div>
+    <div class="ld-sub">برنامج علم النفس · قسم العلوم الاجتماعية · جامعة قطر</div>
     <div class="ld-bar"><i id="ldFill"></i></div>
     <div class="ld-step" id="ldStep">تهيئة القاعة…</div>
   </div>
@@ -279,10 +279,10 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 <div id="vig" aria-hidden="true"></div>
 
 <div id="top">
-  <div class="brand"><span class="dot"></span><div><h1><span class="full">المعرض الافتراضي للتدريب الميداني</span><span class="short">المعرض الافتراضي</span></h1><small>قسم العلوم الاجتماعية · جامعة قطر</small></div></div>
+  <div class="brand"><span class="dot"></span><div><h1><span class="full">قاعة علم النفس · معرض إنجازات التدريب الميداني</span><span class="short">قاعة علم النفس</span></h1><small>برنامج علم النفس · قسم العلوم الاجتماعية · جامعة قطر</small></div></div>
   <span class="spacer"></span>
   <button class="tbtn" id="btnList" title="أقسام المعرض"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">الأقسام</span></button>
-  <button class="tbtn primary" id="btnAdd" title="أضف جناحك"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">أضف جناحك</span></button>
+  <button class="tbtn primary" id="btnAdd" hidden style="display:none" title="أضف جناحك"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">أضف جناحك</span></button>
   <button class="tbtn" id="btnMenu" title="المزيد"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></button>
 </div>
 
@@ -348,7 +348,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
       <textarea id="cBody" placeholder="اكتب تعليقك أو كلمة تشجيع…" maxlength="1000"></textarea>
       <div class="recprev" id="recPrev" hidden><audio id="recAudio" controls></audio><button type="button" class="btn ghost" id="recDiscard">حذف</button></div>
       <div class="row">
-        <button type="button" class="btn rec" id="btnRec"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>تعليق صوتي</span></button>
+        <button type="button" class="btn rec" id="btnRec" hidden style="display:none"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>تعليق صوتي</span></button>
         <span class="note" id="recNote">حتى 60 ثانية</span>
         <span class="spacer"></span>
         <button type="submit" class="btn" id="btnSend">إرسال</button>
@@ -436,7 +436,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 <div class="ov" id="welcomeOv"><div class="card" style="max-width:440px;text-align:center">
   <div class="wmark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></div>
   <h2 id="wHead">كلمة رئيس القسم</h2>
-  <div class="sub" id="wSub">نرحّب بكم في المعرض الافتراضي للتدريب الميداني — نبدأ بكلمة الافتتاح</div>
+  <div class="sub" id="wSub">نرحّب بكم في قاعة علم النفس — نبدأ بكلمة الافتتاح</div>
   <div class="actions" style="justify-content:center"><button type="button" class="btn" id="wListen"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> الاستماع إلى الكلمة</button><button type="button" class="btn ghost" id="wTour">بدء الجولة مباشرة</button></div>
 </div></div>
 
@@ -469,9 +469,11 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 <div class="toast" id="toast"></div>
 
 <script>
+/* personal upload link for the psychology program: open the academic supervisor panel */
+(function(){try{const a=new URLSearchParams(location.search).get('acad');if(a&&/^[a-f0-9]{16,40}$/.test(a))location.replace('index.html?acad='+a)}catch(e){}})();
 /* ================= الإعدادات ================= */
 const SB_CONFIG={url:'https://dzjharsysqfchgobifdk.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6amhhcnN5c3FmY2hnb2JpZmRrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxMzY4NzEsImV4cCI6MjEwMjcxMjg3MX0.73uNnmS_e1xALIRbHIMSYLMYTWYb9H7DSzteP1PKZHI'};
-const ORGS=['مدرسة رقية الإعدادية','مدرسة النهضة','مدرسة هاجر','مدرسة خولة بنت الأزور','مؤسسة حمد','مدرسة هند بنت أبي سفيان','مدرسة آمنة بنت وهب الثانوية','مدرسة الفلاح الابتدائية','مدرسة حطين','نوفر','أخرى'];
+const ORGS=['أخرى']; // مؤسسات برنامج علم النفس تُضاف هنا عند توفرها
 const ORGS_WALL=ORGS.filter(o=>o!=='أخرى');
 // اسم العرض فقط؛ القيمة المحفوظة في قاعدة البيانات تبقى كما هي في ORGS
 const ORG_LABEL={'نوفر':'مستشفى نوفر'};
@@ -495,8 +497,8 @@ const DEMO=[
 async function loadBooths(){
   try{
     const {data,error}=await sb.rpc('gallery_list'); if(error) throw error;
-    booths=(data||[]); demo=booths.length===0; if(demo) booths=DEMO.map(b=>({...b}));
-  }catch(e){ console.warn(e); booths=DEMO.map(b=>({...b})); demo=true; toast('تعذّر الاتصال بالخادم — عرض تجريبي',true); }
+    booths=(data||[]); demo=false; // no sample wings: the hall waits for real psychology content
+  }catch(e){ console.warn(e); booths=[]; demo=false; toast('تعذّر الاتصال بالخادم',true); }
 }
 
 /* ================= المشهد ثلاثي الأبعاد ================= */
@@ -777,7 +779,7 @@ function bookPages(org){
   const head='<span class="bk-kick">كلمة المشرفة الميدانية</span><h3 class="bk-org">'+esc(title)+'</h3>';
   const right='<div class="bk-in">'+head+'<span class="bk-num">الكلمة '+(k+1)+' من '+n+'</span><span class="bk-rule"></span>'
     +(m&&m.photo_url?'<img class="bk-photo" src="'+esc(m.photo_url)+'" alt="'+esc(m.mentor_name||title)+'">':'<span class="bk-mono" aria-hidden="true">«</span>')
-    +'<span class="bk-foot">المعرض الافتراضي للتدريب الميداني · قسم العلوم الاجتماعية</span></div>';
+    +'<span class="bk-foot">قاعة علم النفس · قسم العلوم الاجتماعية</span></div>';
   const left='<div class="bk-in"><div class="bk-mob">'+head+'<span class="bk-rule"></span></div>'
     +(m?'<p class="bk-quote">«'+esc(m.body)+'»</p><span class="bk-rule"></span><b class="bk-name">'+esc(m.mentor_name||title)+'</b><span class="bk-role">'+esc(m.role_title||'مشرفة ميدانية')+' · '+esc(orgName(org))+'</span>'
        :'<p class="bk-empty">لم تُضَف كلمة '+esc(title)+' بعد.</p><p class="bk-empty-s">يمكن للمشرفة الميدانية إضافة كلمتها من الزر أدناه.</p>')
@@ -1126,6 +1128,7 @@ function openSheet(ref){
   $('shName').textContent=b.student_name; $('shOrg').textContent=orgName(b.org);
   const m=$('shMedia'); m.innerHTML='';
   if(b.poster_url){const im=new Image();im.src=b.poster_url;im.alt='بوستر '+b.student_name;im.onclick=()=>{$('zoomImg').src=b.poster_url;$('zoomOv').classList.add('show');};m.appendChild(im);}
+  (Array.isArray(b.photos)?b.photos:[]).slice(1).forEach(src=>{if(!src)return;const im=new Image();im.src=src;im.alt='صورة من النشاط';im.onclick=()=>{$('zoomImg').src=src;$('zoomOv').classList.add('show');};m.appendChild(im);});
   $('shCommentsSec').hidden=false; $('shActionsSec').hidden=true; $('shMsgSec').querySelector('h3').textContent='كلمة للمؤسسة';
   // كلمة المشرفة الميدانية في مؤسسة هذه الطالبة
   const mn=mentorOf(b.org); $('shMentorSec').hidden=!mn;
@@ -1189,7 +1192,7 @@ function compressImage(file,max=1600){return new Promise((res,rej)=>{const im=ne
 /* --- إرسال تعليق --- */
 $('composer').onsubmit=async e=>{
   e.preventDefault(); if(!openRef||openRef.b.demo)return;
-  const body=$('cBody').value.trim(), name=$('cName').value.trim(); if(!body&&!recBlob){toast('اكتب تعليقًا أو سجّل صوتًا',true);return;}
+  const body=$('cBody').value.trim(), name=$('cName').value.trim(); if(!body&&!recBlob){toast('اكتب تعليقًا',true);return;}
   const btn=$('btnSend'); btn.disabled=true; btn.textContent='جارٍ الإرسال…';
   try{
     let audio=null; if(recBlob) audio=await upload(recBlob,'voice','v');
@@ -1380,7 +1383,7 @@ document.querySelectorAll('#menuPanel .mrow').forEach(b=>b.addEventListener('cli
 $('btnShare').onclick=async()=>{
   const url=location.href.split('?')[0];
   try{
-    if(navigator.share){ await navigator.share({title:'المعرض الافتراضي للتدريب الميداني',url}); return; }
+    if(navigator.share){ await navigator.share({title:'قاعة علم النفس · معرض إنجازات التدريب الميداني',url}); return; }
     await navigator.clipboard.writeText(url); toast('نُسخ رابط المعرض');
   }catch(_){ toast('تعذّر النسخ — انسخ الرابط من شريط العنوان',true); }
 };
@@ -1457,7 +1460,7 @@ $('statsClose').onclick=()=>$('statsOv').classList.remove('show');
   }
   // بطاقة ترحيب تقود إلى كلمة رئيس القسم (مرة واحدة في الجلسة)
   if(head&&(head.video_url||head.text)&&!store.get('galWelcomed',true)){
-    $('wHead').textContent=head.name?('كلمة '+head.name):'كلمة رئيس القسم'; if(head.title)$('wSub').textContent=head.title+' — نرحّب بكم في المعرض الافتراضي للتدريب الميداني';
+    $('wHead').textContent=head.name?('كلمة '+head.name):'كلمة رئيس القسم'; if(head.title)$('wSub').textContent=head.title+' — نرحّب بكم في قاعة علم النفس';
     $('welcomeOv').classList.add('show'); store.set('galWelcomed','1',true);
     $('wListen').onclick=()=>{$('welcomeOv').classList.remove('show');goToStage(true);};
     $('wTour').onclick=()=>$('welcomeOv').classList.remove('show');

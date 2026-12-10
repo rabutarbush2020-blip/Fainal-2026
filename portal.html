@@ -165,11 +165,11 @@ footer .sp{margin-inline-start:auto}
   <div class="wrap">
     <div class="eyebrow">قسم العلوم الاجتماعية · جامعة قطر</div>
     <h1>معرض إنجازات <em>التدريب الميداني</em></h1>
-    <div class="eyebrow" style="margin-top:-6px">برنامجا الخدمة الاجتماعية وعلم النفس · خريف ٢٠٢٦</div>
+    <div class="eyebrow" style="margin-top:-6px">خريف ٢٠٢٦</div>
     <p>معرض افتراضي يوثّق ما نفّذته طالبات التدريب الميداني من برامج وقائية وعلاجية وتنموية في مؤسساتهن التدريبية.</p>
     <div class="cta">
-      <a class="btn" href="index.html"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> المعرض الافتراضي</a>
-      <a class="btn line" href="hall.html">القاعة ثلاثية الأبعاد</a>
+      <a class="btn" href="index.html"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> برنامج الخدمة الاجتماعية</a>
+      <a class="btn line" href="hall.html">برنامج علم النفس (القاعة ثلاثية الأبعاد)</a>
     </div>
     <div class="stats">
       <div class="s"><b id="stOrgs">—</b><span>مؤسسة تدريبية</span></div>
@@ -185,14 +185,15 @@ footer .sp{margin-inline-start:auto}
 <section id="sections">
   <div class="wrap rv">
     <div class="eyebrow">طريقة المشاركة</div>
-    <h2>كيف ترفع مشاركتك</h2>
+    <h2>كيف تُرفع المشاركات</h2>
+    <p class="lede">الرفع في المعرض متاح <b>للمشرفين الأكاديميين والميدانيين فقط</b>، وتُراجع منسقة المعرض كل مشاركة قبل نشرها.</p>
     <div class="grid g2 howto">
       <div class="card"><h3>للطالبات</h3>
         <ol>
-          <li>ارفع النشاط في منصة التدريب الميداني كالمعتاد: العنوان، والنوع، ودورك، وصورة النشاط.</li>
-          <li>صوّر الأدوات والمكان فقط؛ لا وجوه ولا أسماء ولا ما يدل على حالة فردية.</li>
-          <li>بعد اعتماد المشرفة يُختار النشاط للمعرض ويظهر في جناح مؤسستك.</li>
-          <li>كلمة الطالبات للمؤسسة (مكتوبة): أرسلوها إلى المشرفة الأكاديمية مع موافقتكن على النشر.</li>
+          <li>لا ترفع الطالبات في المعرض مباشرة.</li>
+          <li>يختار المشرف الأكاديمي الأنشطة المميزة ويرفعها بعد موافقة الطالبة على نشر اسمها.</li>
+          <li>صور الأنشطة تُظهر الأدوات والمكان فقط؛ لا وجوه ولا أسماء ولا ما يدل على حالة فردية.</li>
+          <li>كلمة الطالبات للمؤسسة (مكتوبة) تُرسل إلى المشرف الأكاديمي.</li>
         </ol></div>
       <div class="card"><h3>للمشرفين الأكاديميين والميدانيين</h3>
         <ol>
@@ -325,8 +326,8 @@ footer .sp{margin-inline-start:auto}
 
 <footer>
   <div class="wrap">
-    <div><b>معرض إنجازات التدريب الميداني · الخدمة الاجتماعية وعلم النفس · خريف ٢٠٢٦</b>قسم العلوم الاجتماعية · جامعة قطر</div>
-    <div class="sp"><a href="hall.html">القاعة الافتراضية</a> · <a href="index.html">المعرض الافتراضي</a></div>
+    <div><b>معرض إنجازات التدريب الميداني · قسم العلوم الاجتماعية · خريف ٢٠٢٦</b>قسم العلوم الاجتماعية · جامعة قطر</div>
+    <div class="sp"><a href="index.html">برنامج الخدمة الاجتماعية</a> · <a href="hall.html">برنامج علم النفس</a></div>
   </div>
 </footer>
 
@@ -364,9 +365,10 @@ const STUDENTS_TOTAL=44;
 
 /* تحميل البيانات الحيّة */
 (async()=>{
-  const [statsR, boothsR, mentorsR, headR] = await Promise.allSettled([
-    sb.rpc('gallery_org_stats'), sb.rpc('gallery_list'), sb.rpc('gallery_mentors_list'), sb.rpc('gallery_head_get')
+  const [statsR, boothsR, mentorsR, headR, bookR] = await Promise.allSettled([
+    sb.rpc('gallery_org_stats'), sb.rpc('gallery_list'), sb.rpc('gallery_mentors_list'), sb.rpc('gallery_head_get'), sb.rpc('book_get')
   ]);
+  let book=null; try{ const bv = bookR.status==='fulfilled' ? bookR.value.data : null; book = typeof bv==='string' ? JSON.parse(bv) : bv; }catch(_){}
   const stats   = statsR.status==='fulfilled' ? (statsR.value.data||[]) : [];
   const booths  = boothsR.status==='fulfilled' ? (boothsR.value.data||[]) : [];
   const mentors = mentorsR.status==='fulfilled' ? (mentorsR.value.data||[]) : [];
@@ -375,10 +377,11 @@ const STUDENTS_TOTAL=44;
   /* العدّادات — أرقام حقيقية */
   const totalActs = stats.reduce((a,s)=>a+(+s.activities||0),0);
   const totalStud = stats.reduce((a,s)=>a+(+s.students||0),0);
-  countTo($('stOrgs'), stats.length);
-  countTo($('stActs'), totalActs);
-  countTo($('stStudents'), STUDENTS_TOTAL||totalStud);
-  countTo($('stWords'), mentors.length);
+  /* المؤسسات والأنشطة من المعرض الافتراضي نفسه (المنشورة فقط) */
+  countTo($('stOrgs'), book&&book.orgs ? book.orgs.length : ORGS.filter(o=>o!=='أخرى').length);
+  /* عدد الأنشطة متروك فارغاً حالياً */
+  /* عدد الطالبات متروك فارغاً حالياً */
+  countTo($('stWords'), book&&book.words ? book.words.length : mentors.length);
 
   /* الأجنحة */
   const bg=$('boothGrid');

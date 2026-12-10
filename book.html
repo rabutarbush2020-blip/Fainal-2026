@@ -210,7 +210,7 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 
 <header class="bar">
   <a class="tb" href="portal.html" aria-label="الانتقال إلى بوابة المعرض"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg><span class="hide-s">البوابة</span></a>
-  <a class="tb" href="hall.html" aria-label="قاعة علم النفس (برنامج مستقل)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg><span class="hide-s">القاعة</span></a>
+  <a class="tb" href="hall.html" aria-label="برنامج علم النفس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg><span class="hide-s">القاعة</span></a>
   <div class="brand">معرض إنجازات التدريب الميداني<small>قسم العلوم الاجتماعية · برنامج الخدمة الاجتماعية · خريف ٢٠٢٦</small></div>
   <button class="tb" id="btnToc" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الفهرس</button>
   <button class="tb" id="btnMusic" aria-pressed="false" aria-label="تشغيل الموسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path id="musOff" d="M3 3l18 18"/></svg><span class="hide-s" id="musTxt">الموسيقى</span></button>
@@ -1001,7 +1001,7 @@ function admReview(T,R){
 }
 /* control panel: academic supervisors and their personal links */
 function admAcads(T,R){
-  const url=(t,p)=>'https://social.assessment.work/'+(p==='psych'?'hall.html':'')+'?acad='+t;
+  const url=(t,p)=>'https://social.assessment.work/'+(p==='psych'?'hall.html':'book.html')+'?acad='+t;
   T.innerHTML='<p class="note">لكل مشرف أكاديمي رابط خاص يرفع منه مبادرات طالباته، وتصل إلى «بانتظار المراجعة». أرسل لكل مشرف رابطه فقط. «رابط جديد» يُبطل القديم، و«إيقاف» يمنع الرفع.</p><div class="lst">'+
     (R.sups||[]).map(s=>'<div class="it" style="display:grid;gap:6px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>'+esc(s.name)+'</b><span class="tag '+(s.active?'pub':'')+'">'+(s.active?'فعّال':'موقوف')+'</span><small>'+AR(s.count)+' مبادرة</small></div><input readonly dir="ltr" value="'+esc(url(s.token,s.program))+'" onclick="this.select()" style="border:1px solid var(--line);border-radius:8px;padding:7px;font-size:12.5px;width:100%"><div class="btns" style="margin:0"><button class="b p" data-copy="'+esc(url(s.token,s.program))+'">نسخ الرابط</button><button class="b" data-renew="'+s.id+'">رابط جديد</button><button class="b '+(s.active?'d':'')+'" data-tog="'+s.id+'" data-on="'+(s.active?1:0)+'">'+(s.active?'إيقاف':'تفعيل')+'</button></div></div>').join('')+'</div>'+
     '<div class="f" style="margin-top:14px"><label>إضافة مشرف أكاديمي<input id="nsName" maxlength="80" placeholder="مثال: د. …"></label><div class="btns"><button class="b" id="nsAdd">إنشاء رابط</button></div></div>';
@@ -1086,7 +1086,7 @@ function admRender(){
     const ws={};(d.words||[]).forEach(w=>ws[w.org]=w);
     let x='<h3 style="margin:0 0 6px;font:600 15px Noto Kufi Arabic">روابط رفع كلمات الافتتاح</h3><p class="note">أرسلي لكل منهما رابطه الخاص؛ يفتحه فتظهر له نافذة الرفع مباشرة (نص أو فيديو) دون أي رمز أو كلمة مرور. «رابط جديد» يُبطل الرابط القديم.</p><div class="lst" id="leadCodes"><span class="note">جارٍ التحميل…</span></div>'+
       '<h3 style="margin:18px 0 6px;font:600 15px Noto Kufi Arabic">رموز المؤسسات</h3><p class="note">سلّمي كل مؤسسة رمزها عبر قناة رسمية. الرمز يتيح للأخصائيات كتابة أو تسجيل كلمة مؤسستهن فقط، وإعادة التوليد تُبطل الرمز القديم.</p><div class="lst">';
-    const leadURL=(k,c)=>'https://social.assessment.work/?lead='+k+'&k='+c;
+    const leadURL=(k,c)=>'https://social.assessment.work/book.html?lead='+k+'&k='+c;
     const drawLead=c=>{$('#leadCodes').innerHTML=['head','coord'].map(k=>'<div class="it" style="display:grid;gap:6px"><b>'+WHO[k].row+'</b><input readonly dir="ltr" value="'+esc(leadURL(k,c[k]||''))+'" style="border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;width:100%" onclick="this.select()"><div class="btns" style="margin:0"><button class="b p" data-lcopy="'+esc(leadURL(k,c[k]||''))+'">نسخ الرابط</button><button class="b" data-lreset="'+k+'">رابط جديد</button></div></div>').join('')};
     rpc('book_lead_codes',{p_pass:ADM.pass}).then(drawLead).catch(e=>{$('#leadCodes').textContent=errMsg(e)});
     setTimeout(()=>{const lc=$('#leadCodes');if(lc)lc.onclick=e=>{const cp=e.target.closest('[data-lcopy]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(cp.dataset.lcopy).then(()=>toast('نُسخ الرابط'),()=>toast('حدّدي الرابط وانسخيه يدوياً'));return}
@@ -1233,8 +1233,8 @@ document.addEventListener('keydown',e=>{
 });
 $('#btnMode').onclick=()=>setMode(st.mode==='3d'?'simple':'3d',true);
 function setMode(m,user){
-  if(m==='3d'&&!three){toast('العرض ثلاثي الأبعاد غير مدعوم على هذا الجهاز');return}
-  st.mode=m;document.body.classList.toggle('simple',m==='simple');$('#modeTxt').textContent=m==='3d'?'عرض مبسّط':'عرض ثلاثي الأبعاد';$('#btnMode').setAttribute('aria-pressed',m==='simple');
+  if(m==='3d'&&!three){toast('هذا العرض غير مدعوم على هذا الجهاز');return}
+  st.mode=m;document.body.classList.toggle('simple',m==='simple');$('#modeTxt').textContent=m==='3d'?'عرض مبسّط':'العرض الكامل';$('#btnMode').setAttribute('aria-pressed',m==='simple');
   if(m==='simple')renderSimple();
   else{three.leaves.forEach(f=>{f.anim=null;f.drag=false;f.t=f.i<st.turned?1:0});if(st.turned>0)hideIntro();else $('#intro').classList.remove('hide');camTo(st.turned?'read':'intro',0);fillOverlay();three.dirty=true}
   afterChange();if(user)try{localStorage.setItem('bookMode',m)}catch(e){}

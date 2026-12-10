@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بوابة معرض إنجازات التدريب الميداني · قسم العلوم الاجتماعية</title>
+<script>/* the portal is the home page: personal links (?lead= ?acad= ?admin= ?me=) and book page links (#s=) open the exhibition book */
+(function(){try{var q=new URLSearchParams(location.search);if(q.has('lead')||q.has('acad')||q.has('admin')||/^#s=/.test(location.hash))location.replace('book.html'+location.search+location.hash)}catch(e){}})();</script>
 <meta name="description" content="معرض افتراضي يوثّق أنشطة طالبات التدريب الميداني في مؤسساتهن، وكلمات المشرفات الميدانيات — قسم العلوم الاجتماعية، جامعة قطر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,8 +170,8 @@ footer .sp{margin-inline-start:auto}
     <div class="eyebrow" style="margin-top:-6px">خريف ٢٠٢٦</div>
     <p>معرض افتراضي يوثّق ما نفّذته طالبات التدريب الميداني من برامج وقائية وعلاجية وتنموية في مؤسساتهن التدريبية.</p>
     <div class="cta">
-      <a class="btn" href="index.html"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> برنامج الخدمة الاجتماعية</a>
-      <a class="btn line" href="hall.html">برنامج علم النفس (القاعة ثلاثية الأبعاد)</a>
+      <a class="btn" href="book.html"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg> برنامج الخدمة الاجتماعية</a>
+      <a class="btn line" href="hall.html">برنامج علم النفس</a>
     </div>
     <div class="stats">
       <div class="s"><b id="stOrgs">—</b><span>مؤسسة تدريبية</span></div>
@@ -203,7 +205,7 @@ footer .sp{margin-inline-start:auto}
           <li><b>المشرف الميداني:</b> من صفحة مؤسسته في المعرض يضغط «أضف الكلمة»، ويدخل رمز المؤسسة، ويختار الموافقة على الظهور.</li>
           <li>تُراجع منسقة المعرض كل مبادرة وكلمة، وتظهر في المعرض بعد اعتمادها.</li>
         </ol>
-        <a class="btn" href="index.html" style="margin-top:14px">افتح المعرض</a></div>
+        <a class="btn" href="book.html" style="margin-top:14px">افتح المعرض</a></div>
     </div>
     <div class="grid g3" hidden>
       <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 5.5v8a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V16H5.5A2.5 2.5 0 0 1 3 13.5v-8A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5z"/><path d="M9.3 7.4v3.3M14.7 7.4v3.3"/></svg></span>
@@ -261,7 +263,7 @@ footer .sp{margin-inline-start:auto}
     <h2>كيف يعمل المعرض</h2>
     <p class="lede">بُني المعرض ليُفتح برابط واحد من أي جهاز، بلا تثبيت تطبيق ولا إنشاء حساب.</p>
     <div class="grid g2">
-      <div class="card tool"><h3>القاعة ثلاثية الأبعاد</h3><p>قاعة عرض حقيقية يتجوّل فيها الزائر بين الأجنحة.</p>
+      <div class="card tool"><h3>القاعة</h3><p>قاعة عرض حقيقية يتجوّل فيها الزائر بين الأجنحة.</p>
         <ul><li>تجوّل حر بالسحب والمشي</li><li>جولة تلقائية تمرّ على كل الأقسام</li><li>تعمل على الجوال والحاسب بلا تثبيت</li></ul></div>
       <div class="card tool"><h3>دفتر الزوار</h3><p>قناة مفتوحة لكلمات الزوار على كل جناح.</p>
         <ul><li>تعليق مكتوب</li><li>تعليق صوتي يُسجَّل من المتصفح</li><li>إشراف أكاديمي على كل ما يُنشر</li></ul></div>
@@ -299,7 +301,7 @@ footer .sp{margin-inline-start:auto}
         <span class="badge">زيارة المعرض · دقيقتان</span>
         <h3>تجوّل في المعرض قبل أن تكتب</h3>
         <p>افتح المعرض وشاهدي أجنحة المؤسسات وكلمات المشرفات، ثم أخبرنا كيف تودّ المشاركة.</p>
-        <a class="btn" href="index.html">المعرض الافتراضي</a>
+        <a class="btn" href="book.html">المعرض الافتراضي</a>
       </aside>
 
       <form class="form" id="cForm">
@@ -327,7 +329,7 @@ footer .sp{margin-inline-start:auto}
 <footer>
   <div class="wrap">
     <div><b>معرض إنجازات التدريب الميداني · قسم العلوم الاجتماعية · خريف ٢٠٢٦</b>قسم العلوم الاجتماعية · جامعة قطر</div>
-    <div class="sp"><a href="index.html">برنامج الخدمة الاجتماعية</a> · <a href="hall.html">برنامج علم النفس</a></div>
+    <div class="sp"><a href="book.html">برنامج الخدمة الاجتماعية</a> · <a href="hall.html">برنامج علم النفس</a></div>
   </div>
 </footer>
 

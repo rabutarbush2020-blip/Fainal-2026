@@ -229,7 +229,7 @@ img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 <aside id="toc" aria-label="فهرس المعرض" aria-hidden="true">
   <header><h2>فهرس المعرض</h2><button class="x" data-close="toc" aria-label="إغلاق">×</button></header>
   <ol id="tocList"></ol>
-  <footer><button id="btnMentorAny" hidden>للأخصائيات: إضافة كلمة مكتوبة أو صوتية</button><button id="btnAdmin" hidden>لوحة التحكم</button></footer>
+  <footer><button id="btnMentorAny" hidden>للأخصائيات: إضافة كلمة مكتوبة</button><button id="btnAdmin" hidden>لوحة التحكم</button></footer>
 </aside>
 
 <div class="ov" id="vidOv" role="dialog" aria-modal="true" aria-labelledby="vidTtl"><div class="dlg">
@@ -420,7 +420,7 @@ function pageHTML(p,src){
       if(!anon)h+='<div class="ab sig">'+(w.sig_url?'<img alt="التوقيع" src="'+esc(w.sig_url)+'">':'<span class="st">'+esc(w.sig_text||w.name||'')+'</span>')+'<small>'+(w.published_at?dateAr(w.published_at):'')+'</small></div>';
       if(!src&&MENTOR_SELF)h+='<button class="ab mbtn" data-act="mentor" data-org="'+esc(x.org)+'">للأخصائيات: تعديل الكلمة</button>';
     }else{
-      h+='<div class="ab empty"><p>'+(MENTOR_SELF?'لم تُنشر كلمة الأخصائيات الاجتماعيات بعد.<br>يمكن أن تكون مكتوبة أو صوتية.':'ستُنشر كلمة الأخصائيات الاجتماعيات هنا قريباً.')+'</p>'+(MENTOR_SELF?'<button class="btnm" data-act="mentor" data-org="'+esc(x.org)+'">أضف الكلمة — كتابةً أو صوتاً</button>':'')+'</div>';
+      h+='<div class="ab empty"><p>'+(MENTOR_SELF?'لم تُنشر كلمة الأخصائيات الاجتماعيات بعد.<br>تُضاف الكلمة مكتوبةً.':'ستُنشر كلمة الأخصائيات الاجتماعيات هنا قريباً.')+'</p>'+(MENTOR_SELF?'<button class="btnm" data-act="mentor" data-org="'+esc(x.org)+'">أضف الكلمة — كتابةً أو صوتاً</button>':'')+'</div>';
     }
   }else if(x.t==='filler'){
     // blank page: keeps the page count even, no text
@@ -836,7 +836,7 @@ async function mentorLogin(){
 }
 function mentorForm(){
   const d=MEN.data,src=d.draft||d.published||{};MEN.sigUrl=src.sig_url||'';MEN.sigMode=src.sig_url?'img':'text';
-  MEN.mode=src.mode==='voice'||src.audio?'voice':'text';MEN.audio=src.audio||'';
+  MEN.mode=MEN.admin&&(src.mode==='voice'||src.audio)?'voice':'text';MEN.audio=src.audio||''; /* supervisors: written word only */
   $('#menTtl').textContent=WORD_TTL+' '+orgPrep(MEN.org);
   $('#menBody').innerHTML='<div class="f">'+
    '<div class="howbox"><b>قبل الكتابة:</b><ul><li>كلمة قصيرة بين ٨٠ و١٥٠ كلمة عن تجربتكم في الإشراف على الطالبات أو انطباعكم عن الأنشطة.</li><li>لا تُذكر أسماء الطالبات ولا المستفيدين ولا تفاصيل حالات فردية.</li><li>يمكن أن تكون الكلمة مكتوبة أو صوتية، مع توقيع مكتوب أو صورة توقيع.</li><li>تُرسل الكلمة إلى منسقة المعرض للمراجعة، وتظهر في المعرض بعد اعتمادها.</li></ul></div>'+
@@ -860,7 +860,7 @@ function mentorForm(){
     const v=MEN.mode==='voice';$('#mdT').classList.toggle('on',!v);$('#mdV').classList.toggle('on',v);$('#voiceBox').style.display=v?'':'none';
     $('#bodyLab').textContent=v?'نص مرافق (اختياري)':'نص الكلمة';$('#audDel').style.display=MEN.audio?'':'none';
     $('#audPrev').innerHTML=MEN.audio?'<audio controls src="'+esc(MEN.audio)+'" style="width:100%"></audio>':'<span class="note">لم يُسجَّل صوت بعد.</span>'};
-  $('#mdT').onclick=()=>{MEN.mode='text';upd()};$('#mdV').onclick=()=>{MEN.mode='voice';upd()};
+  if(!MEN.admin)$('#mdT').parentElement.parentElement.style.display='none';$('#mdT').onclick=()=>{MEN.mode='text';upd()};$('#mdV').onclick=()=>{MEN.mode='voice';upd()};
   $('#audDel').onclick=()=>{MEN.audio='';upd()};
   const putAudio=async(blob,name)=>{const m=$('#mMsg2');m.className='msg';m.textContent='جارٍ رفع الصوت…';try{MEN.audio=await upload(new File([blob],name,{type:blob.type||'audio/webm'}),'voice');m.textContent='';upd()}catch(er){m.className='msg err';m.textContent=errMsg(er)}};
   $('#audFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>15e6){toast('الملف أكبر من ١٥ م.ب');return}putAudio(f,f.name);e.target.value=''};
@@ -1138,13 +1138,15 @@ function leadForm(who,code,H){UPCTX={type:'lead',who,code};
     '<p class="note" style="margin:0">يُرجى كتابة الكلمة <b>أو</b> رفع فيديو، ثم الضغط على «حفظ ونشر».</p>'+
     '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend class="note">كلمة مكتوبة (يمكن كتابتها هنا أو لصقها)</legend><textarea id="lBody" rows="7" style="width:100%">'+esc(H.body||'')+'</textarea></fieldset>'+
     '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px" class="f"><legend class="note">كلمة فيديو</legend>'+
-      '<input type="file" id="lVid" accept="video/mp4,video/webm,video/quicktime" hidden><div class="btns" style="margin:0;align-items:center"><button type="button" class="b" id="lVidPick">+ اختيار فيديو</button><small class="note" id="lVidN"></small></div><small class="note">حتى ٨٠ م.ب، من الجهاز أو الهاتف.</small>'+
+      '<input type="file" id="lVid" accept="video/mp4,video/webm,video/quicktime" hidden><div class="btns" style="margin:0;align-items:center"><button type="button" class="b" id="lVidPick">+ اختيار فيديو</button><small class="note" id="lVidN"></small></div><small class="note"><b>مدة الفيديو لا تتجاوز ٣ دقائق</b>، ويُفضَّل تصويره بالهاتف بالجودة العادية (الحجم حتى ٨٠ م.ب).</small>'+
       '<div id="lVidP"></div><div class="btns" style="margin:0"><button type="button" class="b d" id="lVidDel">حذف الفيديو</button></div></fieldset>'+
     '<label class="note"><input type="checkbox" id="lPub" '+(H.published!==false?'checked':'')+'> تظهر للزوار</label>'+
     '<div class="msg" id="lMsg2" aria-live="polite"></div><div class="btns"><button class="b p" id="lSave">حفظ ونشر</button></div></div>';
   const st8=()=>{$('#lVidN').textContent=NH.video?'تم رفع الفيديو ✓':'';
     $('#lVidDel').style.display=NH.video?'':'none';$('#lVidP').innerHTML=NH.video?'<video controls playsinline preload="metadata" src="'+esc(NH.video)+'" style="width:100%;max-height:240px;background:#000;border-radius:8px"></video>':''};
-  const up=(id,key,max)=>{$('#'+id).onchange=async e=>{const f=e.target.files[0];if(!f)return;if(max&&f.size>max){toast('الملف أكبر من المسموح ('+AR(Math.round(max/1e6))+' م.ب)',4000);e.target.value='';return}
+  const vdur=f=>new Promise(ok=>{try{const v=document.createElement('video'),u=URL.createObjectURL(f);v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(u);ok(v.duration||0)};v.onerror=()=>ok(0);v.src=u}catch(_){ok(0)}});
+  const up=(id,key,max)=>{$('#'+id).onchange=async e=>{const f=e.target.files[0];if(!f)return;
+    if(key==='video'){const d=await vdur(f);if(d>200){toast('مدة الفيديو أطول من ٣ دقائق. يُرجى تقصيره ثم رفعه.',5000);e.target.value='';return}}if(max&&f.size>max){toast('الملف أكبر من المسموح ('+AR(Math.round(max/1e6))+' م.ب)',4000);e.target.value='';return}
     const n=$('#'+id+'N');n.textContent='جارٍ الرفع… قد يستغرق الفيديو دقيقة';$('#lSave').disabled=true;
     try{NH[key]=await upload(f,'head');n.textContent='رُفع ✓';st8()}catch(er){n.textContent=errMsg(er)}finally{$('#lSave').disabled=false;e.target.value=''}}};
   up('lVid','video',80e6);$('#lVidPick').onclick=()=>$('#lVid').click();

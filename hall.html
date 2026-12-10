@@ -1174,7 +1174,12 @@ $('recDiscard').onclick=discardRec;
 function extOf(type,name){const m={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov','audio/webm':'webm','audio/mp4':'m4a','audio/ogg':'ogg','audio/mpeg':'mp3','audio/wav':'wav'};return m[type]||(name||'').split('.').pop()||'bin';}
 async function upload(blob,folder,name){
   const type=blob.type||'application/octet-stream';
-  const path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${extOf(type,name)}`;
+  // every upload needs a one-off ticket: visitors may only leave a voice comment; photos and videos need the supervisor
+  const kind={voice:'hall_voice',posters:'hall_booth',videos:'hall_booth',mentors:'hall_booth',head:'head'}[folder]||folder;
+  const cred=supPass?{type:'admin',pass:supPass}:{type:'visitor'};
+  const t=await sb.rpc('gallery_upload_ticket',{p_kind:kind,p_ext:extOf(type,name),p_cred:cred});
+  if(t.error) throw new Error(/not_allowed/.test(t.error.message)?'رفع الصور والفيديو في القاعة متاح للمشرفة فقط؛ وثّق النشاط في منصة التدريب.':'نوع الملف غير مسموح.');
+  const path=t.data;
   const {error}=await sb.storage.from('gallery').upload(path,blob,{contentType:type,upsert:false,cacheControl:'31536000'});
   if(error) throw error;
   return sb.storage.from('gallery').getPublicUrl(path).data.publicUrl;

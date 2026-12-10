@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>معرض إنجازات طالبات الخدمة الاجتماعية · خريف ٢٠٢٦</title>
-<meta name="description" content="الخدمة الاجتماعية: معرض افتراضي ثلاثي الأبعاد لإنجازات الطالبات في التدريب الميداني، خريف ٢٠٢٦ — جامعة قطر">
+<title>معرض إنجازات التدريب الميداني · قسم العلوم الاجتماعية</title>
+<meta name="description" content="معرض إنجازات التدريب الميداني بقسم العلوم الاجتماعية – برنامجا الخدمة الاجتماعية وعلم النفس، خريف ٢٠٢٦ – جامعة قطر">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -41,6 +41,7 @@ button,input,textarea,select{font:inherit}
 .pg .row .n{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--g);display:grid;place-items:center;font:600 12px "IBM Plex Sans Arabic";color:var(--m)}
 .pg .row .t{font:600 16px "Noto Kufi Arabic";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg .row .d{flex:1;border-bottom:1.5px dotted #c9bba5;transform:translateY(5px)}
+.pg .row.cmp{gap:9px}.pg .row.cmp .t{font-size:14px}.pg .row.cmp .n{width:22px;height:22px;font-size:11px}.pg .row.cmp .p{font-size:12.5px}
 .pg .row .p{font:500 14px "IBM Plex Sans Arabic";color:var(--mu)}
 .pg .emb{top:150px;left:50%;margin-left:-60px;width:120px;height:120px}
 .pg .oname{top:300px;right:60px;left:60px;text-align:center;font:700 31px/1.55 "Noto Kufi Arabic";color:var(--m)}
@@ -63,10 +64,13 @@ button,input,textarea,select{font:inherit}
 .media-main img{animation:drift 16s ease-in-out infinite alternate}
 .thumbs img{transition:transform .4s}.thumbs button:hover img{transform:scale(1.12)}
 .pg .card .noimg{display:grid;place-items:center;height:180px;background:linear-gradient(135deg,#7E1532,#5a0f25);color:#E4D5B0;font:600 18px "Noto Kufi Arabic";border-bottom:3px solid #B8933F}
+.pg .card .st{display:block;margin:2px 14px 0;font:500 12px "IBM Plex Sans Arabic";color:var(--mu)}
 .pg .card .k{display:block;margin:12px 14px 0;font:600 12px "IBM Plex Sans Arabic";color:var(--g)}
 .pg .card .h{margin:4px 14px 0;font:600 16px/26px "Noto Kufi Arabic";display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pg .qm{top:128px;right:40px;font:700 92px/1 Amiri,serif;color:var(--g);opacity:.8}
 .pg .wbody{top:200px;right:48px;left:48px;height:430px;overflow:auto;font:400 19px/34px Amiri,serif;color:#2a2226;text-align:justify;pointer-events:auto;scrollbar-width:thin}
+.howbox{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.8}.howbox ul{margin:4px 0 0;padding-inline-start:18px}
+.consent{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px;margin:0}.consent input{margin:4px 0 0;flex:none;accent-color:var(--m)}.consent legend{font:600 13px "IBM Plex Sans Arabic";color:var(--m)}.consent label{display:flex!important;gap:8px;align-items:flex-start;font-weight:400!important}
 .pg .wsub{top:134px;right:48px;left:48px;font:600 16px "Noto Kufi Arabic";color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg .vbox{top:190px;right:48px;left:48px;display:flex;flex-direction:column;gap:8px;pointer-events:auto;font:600 13px "IBM Plex Sans Arabic";color:var(--g);background:rgba(126,21,50,.06);border:1px solid rgba(126,21,50,.18);border-radius:12px;padding:12px 14px}
 .pg .vbox audio{width:100%;height:40px}
@@ -149,7 +153,7 @@ button,input,textarea,select{font:inherit}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}#scrim.on{display:block}
 .f{display:grid;gap:12px}
 .f label{display:grid;gap:5px;font:600 13px "IBM Plex Sans Arabic";color:#3a3034}
-.f input:not([type=checkbox]):not([type=file]),.f textarea,.f select{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;font-weight:400;font-size:15px;color:var(--ink);width:100%}
+.f input:not([type=checkbox]):not([type=file]):not([type=radio]),.f textarea,.f select{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;font-weight:400;font-size:15px;color:var(--ink);width:100%}
 .f textarea{min-height:110px;resize:vertical;line-height:1.8}
 .f input:focus,.f textarea:focus,.f select:focus{outline:2px solid rgba(184,147,63,.5);border-color:var(--g)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -193,6 +197,7 @@ body.simple #stage,body.simple #overlay,body.simple #vign,body.simple #intro{dis
 .spage.cover{background:var(--m);display:grid;place-items:center;color:var(--g2);text-align:center}
 .spage.cover h1{font:700 40px/1.5 "Noto Kufi Arabic";margin:0 40px 10px}.spage.cover p{margin:0;color:#e9d9b2}
 :focus-visible{outline:2px solid var(--g);outline-offset:2px}
+img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media(max-width:640px){.bar .hide-s{display:none}.nav .where{min-width:120px}}
 </style>
 </head>
@@ -206,13 +211,13 @@ body.simple #stage,body.simple #overlay,body.simple #vign,body.simple #intro{dis
 <header class="bar">
   <a class="tb" href="portal.html" aria-label="الانتقال إلى بوابة المعرض"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg><span class="hide-s">البوابة</span></a>
   <a class="tb" href="hall.html" aria-label="القاعة ثلاثية الأبعاد (جولة بين الأجنحة)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg><span class="hide-s">القاعة</span></a>
-  <div class="brand">الخدمة الاجتماعية · معرض إنجازات الطالبات<small>التدريب الميداني · خريف ٢٠٢٦ · جامعة قطر</small></div>
+  <div class="brand">معرض إنجازات التدريب الميداني<small>قسم العلوم الاجتماعية · الخدمة الاجتماعية وعلم النفس · خريف ٢٠٢٦</small></div>
   <button class="tb" id="btnToc" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الفهرس</button>
   <button class="tb" id="btnMusic" aria-pressed="false" aria-label="تشغيل الموسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path id="musOff" d="M3 3l18 18"/></svg><span class="hide-s" id="musTxt">الموسيقى</span></button>
   <button class="tb" id="btnMode" aria-pressed="false"><span id="modeTxt">عرض مبسّط</span></button>
 </header>
 
-<div id="intro"><p class="kick">الخدمة الاجتماعية · جامعة قطر</p><h1>معرض إنجازات الطالبات في التدريب الميداني</h1><p>خريف ٢٠٢٦ · أنشطة الطالبات وكلمات شركائنا في الميدان</p><button class="cta" id="btnOpen">المعرض الافتراضي</button></div>
+<div id="intro"><p class="kick">قسم العلوم الاجتماعية · جامعة قطر</p><h1>معرض إنجازات التدريب الميداني</h1><p>برنامجا الخدمة الاجتماعية وعلم النفس · خريف ٢٠٢٦</p><button class="cta" id="btnOpen">المعرض الافتراضي</button></div>
 
 <nav class="nav" aria-label="التنقل بين الصفحات">
   <button class="rb" id="btnPrev" aria-label="الصفحة السابقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -224,12 +229,12 @@ body.simple #stage,body.simple #overlay,body.simple #vign,body.simple #intro{dis
 <aside id="toc" aria-label="فهرس المعرض" aria-hidden="true">
   <header><h2>فهرس المعرض</h2><button class="x" data-close="toc" aria-label="إغلاق">×</button></header>
   <ol id="tocList"></ol>
-  <footer><button id="btnMentorAny">للأخصائيات: إضافة كلمة مكتوبة أو صوتية</button><button id="btnAdmin">لوحة التحكم</button></footer>
+  <footer><button id="btnMentorAny" hidden>للأخصائيات: إضافة كلمة مكتوبة أو صوتية</button><button id="btnAdmin" hidden>لوحة التحكم</button></footer>
 </aside>
 
 <div class="ov" id="vidOv" role="dialog" aria-modal="true" aria-labelledby="vidTtl"><div class="dlg">
   <header><div style="flex:1"><small>كلمة الافتتاح</small><h2 id="vidTtl">كلمة رئيس القسم</h2></div><button class="x" data-close="vidOv" aria-label="إغلاق الفيديو">×</button></header>
-  <div class="vwrap" id="vwrap"><video id="vid" controls playsinline preload="metadata" crossorigin="anonymous"></video></div>
+  <div class="vwrap" id="vwrap"><video id="vid" controls playsinline preload="metadata" crossorigin="anonymous" controlslist="nodownload noplaybackrate" disablepictureinpicture></video></div>
   <div class="vtools"><button id="vCC" aria-pressed="true">الترجمة النصية</button><button id="vFS">ملء الشاشة</button><span id="vNote"></span></div>
 </div></div>
 <div class="ov" id="actOv" role="dialog" aria-modal="true" aria-labelledby="actTtl"><div class="dlg">
@@ -241,7 +246,7 @@ body.simple #stage,body.simple #overlay,body.simple #vign,body.simple #intro{dis
   <div class="bd" id="menBody"></div>
 </div></div>
 <div class="ov" id="admOv" role="dialog" aria-modal="true" aria-labelledby="admTtl"><div class="dlg" style="width:min(920px,100%)">
-  <header><div style="flex:1"><small>المشرفة الأكاديمية</small><h2 id="admTtl">لوحة التحكم بالمعرض</h2></div><button class="x" data-close="admOv" aria-label="إغلاق">×</button></header>
+  <header><div style="flex:1"><small>مسؤول المعرض</small><h2 id="admTtl">لوحة التحكم بالمعرض</h2></div><button class="x" data-close="admOv" aria-label="إغلاق">×</button></header>
   <div class="bd" id="admBody"></div>
 </div></div>
 <div id="toast" role="status"></div>
@@ -257,11 +262,23 @@ async function rpc(fn,args){
   if(!r.ok)throw new Error((j&&j.message)||t||('HTTP '+r.status));
   return j;
 }
+/* uploads need a one-off ticket from the server, issued only to the control panel, a supervisor code or a personal word link */
+let UPCTX=null; // {type:'admin',pass} | {type:'mentor',org,code} | {type:'lead',who,code}
+async function watermark(file){ // activity photos: max 1000px + exhibition watermark, before they leave the device
+  try{const url=URL.createObjectURL(file),im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const s=Math.min(1,1000/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+    g.drawImage(im,0,0,w,h);const fs=Math.max(12,Math.round(w/32)),bh=Math.round(fs*1.8);g.fillStyle='rgba(60,10,25,.43)';g.fillRect(0,h-bh,w,bh);
+    g.direction='rtl';g.textAlign='right';g.textBaseline='middle';g.font='700 '+fs+'px Arial';g.fillStyle='rgba(255,255,255,.92)';g.fillText('قسم العلوم الاجتماعية · جامعة قطر',w-Math.round(w*.03),h-bh/2);
+    g.save();g.translate(w/2,h/2);g.rotate(-Math.PI/6);g.textAlign='center';g.font='700 '+Math.round(w/14)+'px Arial';g.fillStyle='rgba(255,255,255,.15)';g.fillText('جامعة قطر',0,0);g.restore();
+    URL.revokeObjectURL(url);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return new File([b],'photo.jpg',{type:'image/jpeg'})}catch(e){return file}
+}
 async function upload(file,folder){
+  if(!UPCTX)throw new Error('الرفع متاح من لوحة التحكم أو برمز المؤسسة أو برابط الكلمة فقط.');
+  if((folder==='act'||folder==='sub')&&/^image\//.test(file.type||''))file=await watermark(file);
   const ext=((file.name||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
-  const path='book/'+folder+'/'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)+'.'+ext;
+  let path;try{path=await rpc('gallery_upload_ticket',{p_kind:folder,p_ext:ext,p_cred:UPCTX})}catch(e){throw new Error(/not_allowed/.test(e.message)?'لا تملك صلاحية الرفع.':/bad_kind/.test(e.message)?'نوع الملف غير مسموح هنا.':errMsg(e))}
   let type=file.type;if(!type&&ext==='vtt')type='text/vtt';
-  const r=await fetch(SB_URL+'/storage/v1/object/gallery/'+path,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':type||'application/octet-stream','x-upsert':'true'},body:file});
+  const r=await fetch(SB_URL+'/storage/v1/object/gallery/'+path,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':type||'application/octet-stream','cache-control':'max-age=31536000'},body:file});
   if(!r.ok)throw new Error('تعذّر رفع الملف ('+r.status+')');
   return SB_URL+'/storage/v1/object/public/gallery/'+path;
 }
@@ -272,7 +289,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms||2600)}
-function errMsg(e){const m=String(e&&e.message||e);if(/bad_code/.test(m))return'الرمز غير صحيح.';if(/bad_media/.test(m))return'رابط الملف غير مقبول؛ ارفع الملف من هذه الصفحة.';if(/bad_pass/.test(m))return'كلمة المرور غير صحيحة.';if(/empty_body/.test(m))return'اكتب نص الكلمة قبل النشر.';if(/Failed to fetch|NetworkError/.test(m))return'تعذّر الاتصال. تحقّق من الإنترنت وأعد المحاولة.';return m}
+function errMsg(e){const m=String(e&&e.message||e);if(/bad_code/.test(m))return'الرمز غير صحيح.';if(/bad_media/.test(m))return'رابط الملف غير مقبول؛ ارفع الملف من هذه الصفحة.';if(/bad_pass/.test(m))return'كلمة المرور غير صحيحة.';if(/no_consent/.test(m))return'اختر خيار الموافقة على الظهور.';if(/bad_link/.test(m))return'الرابط غير صالح أو أُوقف. تواصل مع منسقة المعرض.';if(/locked/.test(m))return'لا يمكن تعديل نشاط اعتُمد أو رُفض.';if(/no_student_consent/.test(m))return'اختر خيار موافقة الطالبة على نشر اسمها.';if(/no_confirm/.test(m))return'أكّد ضوابط الصور قبل الإرسال.';if(/empty_body/.test(m))return'اكتب نص الكلمة قبل النشر.';if(/Failed to fetch|NetworkError/.test(m))return'تعذّر الاتصال. تحقّق من الإنترنت وأعد المحاولة.';return m}
 function sget(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 function sset(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 
@@ -325,11 +342,11 @@ const SW={label:'كلمة الطالبات',title:'كلمة طالبات الت�
 function wordOf(who){if(who&&who.indexOf('s:')===0){const o=(DATA.orgs||[]).find(o=>o.org===who.slice(2));return{W:SW,H:(o&&o.student_word)||{}}}return{W:WHO[who]||WHO.head,H:DATA[who]||{}}}
 function okWord(H){return !!(H&&H.published!==false&&(H.body||H.video||H.audio))}
 function headBodyTop(H){return H.video?(H.audio?556:466):(H.audio?252:160)}
-const FRONT_ROWS=()=>[{name:WHO.head.row,page:0,go:'head'},{name:WHO.coord.row,page:1,go:'coord'},{name:WHO.acad.row,page:2,go:'acad'}];
+const FRONT_ROWS=()=>[{name:WHO.head.row,page:0,go:'head'},{name:WHO.coord.row,page:1,go:'coord'}];
 function buildPages(){
   const P=[];ORG_START={};
   const words={};(DATA.words||[]).forEach(w=>words[w.org]=w);
-  P.push({t:'head',who:'head'});P.push({t:'head',who:'coord'});P.push({t:'head',who:'acad'});P.push({t:'index'});
+  P.push({t:'head',who:'head'});P.push({t:'head',who:'coord'});P.push({t:'index'});
   (DATA.orgs||[]).forEach(o=>{
     const list=(DATA.activities||[]).filter(a=>a.org===o.org);
     if(!list.length&&!words[o.org])return; // listed in the index only, wing appears once content exists
@@ -346,6 +363,7 @@ function buildPages(){
 }
 const ORG_LABEL={'نوفر':'مستشفى نوفر'};
 const orgName=o=>ORG_LABEL[o]||o;
+const MENTOR_SELF=true; // set true later to let field supervisors upload their own word with the institution code
 const WORD_LAB='كلمة الميدان',WORD_TTL='كلمة الأخصائيات الاجتماعيات';
 const orgPrep=o=>'في '+orgName(o);
 const spreadOfPage=p=>p===0?1:(p%2===0?p/2+1:(p+1)/2);
@@ -377,8 +395,8 @@ function pageHTML(p,src){
   }else if(x.t==='index'){
     h+='<div class="ab lab ink">الفهرس</div><div class="ab ttl ink">المؤسسات التدريبية</div><div class="ab sub">اختر جناحاً للانتقال إليه مباشرة</div>';
     const rows=FRONT_ROWS().concat((DATA.orgs||[]).map(o=>({name:o.org,page:ORG_START[o.org],go:o.org})));
-    const rh=rows.length>11?40:50;
-    rows.forEach((r,i)=>{const has=r.page!=null;h+='<'+(has?'button':'div')+' class="ab row" style="top:'+(186+i*rh)+'px'+(has?'':';opacity:.6')+'"'+(has?' data-act="jump" data-org="'+esc(r.go)+'"':'')+'><span class="n">'+AR(i+1)+'</span><span class="t">'+esc(orgName(r.name))+'</span><span class="d"></span><span class="p">'+(has?AR(r.page+1):'قريباً')+'</span></'+(has?'button':'div')+'>'});
+    const rh=Math.min(50,Math.floor(584/rows.length)),cmp=rh<40;
+    rows.forEach((r,i)=>{const has=r.page!=null;h+='<'+(has?'button':'div')+' class="ab row'+(cmp?' cmp':'')+'" style="top:'+(186+i*rh)+'px;height:'+(rh-2)+'px'+(has?'':';opacity:.6')+'"'+(has?' data-act="jump" data-org="'+esc(r.go)+'"':'')+'><span class="n">'+AR(i+1)+'</span><span class="t">'+esc(orgName(r.name))+'</span><span class="d"></span><span class="p">'+(has?AR(r.page+1):'قريباً')+'</span></'+(has?'button':'div')+'>'});
   }else if(x.t==='org'){
     h+='<div class="ab lab ink">جناح المؤسسة</div>';
     if(x.demo)h+='<div class="ab demo">محتوى تجريبي</div>';
@@ -388,7 +406,7 @@ function pageHTML(p,src){
   }else if(x.t==='gallery'){
     h+='<div class="ab lab ink">'+esc(x.org)+'</div><div class="ab ttl ink">أنشطة الطالبات'+(x.pn>1?' <span style="font-size:15px;color:#6A5F63">('+AR(x.pi)+' من '+AR(x.pn)+')</span>':'')+'</div>';
     x.items.forEach((a,i)=>{const top=i<2?150:470;
-      h+='<button class="ab card" style="top:'+top+'px;'+(i%2===0?'right:48px':'left:48px')+'" data-act="act" data-id="'+a.id+'" aria-label="تفاصيل نشاط: '+esc(a.title)+'">'+(firstImage(a)?'<img alt="" src="'+esc(srcURL(firstImage(a)))+'">':'<span class="noimg">'+esc(a.kind||'نشاط')+'</span>')+'<span class="k">'+esc(a.kind||'نشاط')+'</span><span class="h">'+esc(a.title)+'</span></button>'});
+      h+='<button class="ab card" style="top:'+top+'px;'+(i%2===0?'right:48px':'left:48px')+'" data-act="act" data-id="'+a.id+'" aria-label="تفاصيل نشاط: '+esc(a.title)+'">'+(firstImage(a)?'<img alt="" src="'+esc(srcURL(firstImage(a)))+'">':'<span class="noimg">'+esc(a.kind||'نشاط')+'</span>')+'<span class="k">'+esc(a.kind||'نشاط')+'</span><span class="h">'+esc(a.title)+'</span>'+(a.student?'<span class="st">نفّذته: '+esc(a.student)+'</span>':'')+'</button>'});
   }else if(x.t==='word'){
     const w=x.w;
     h+='<div class="ab lab ink">'+WORD_LAB+'</div><div class="ab ttl ink">'+WORD_TTL+'</div><div class="ab wsub ink">'+esc(orgPrep(x.org))+'</div>';
@@ -398,11 +416,12 @@ function pageHTML(p,src){
       if(hasA)h+='<div class="ab vbox"><span>كلمة صوتية · استمع إليها</span><audio controls preload="none" src="'+esc(w.audio)+'"></audio></div>';
       if(w.body)h+='<div class="ab wbody ink" tabindex="0" style="top:'+top0+'px;height:'+(636-top0)+'px">'+esc(w.body)+'</div>';
       h+='<div class="ab sep"></div>';
-      h+='<div class="ab who ink" style="top:678px">'+esc(w.name||'الأخصائيات الاجتماعيات')+'</div><div class="ab whos" style="top:708px">'+esc(w.role||'')+'</div>';
-      h+='<div class="ab sig">'+(w.sig_url?'<img alt="التوقيع" src="'+esc(w.sig_url)+'">':'<span class="st">'+esc(w.sig_text||w.name||'')+'</span>')+'<small>'+(w.published_at?dateAr(w.published_at):'')+'</small></div>';
-      if(!src)h+='<button class="ab mbtn" data-act="mentor" data-org="'+esc(x.org)+'">للأخصائيات: تعديل الكلمة</button>';
+      const anon=w.consent==='org_only';
+      h+='<div class="ab who ink" style="top:678px">'+esc(anon?'الأخصائيات الاجتماعيات':(w.name||'الأخصائيات الاجتماعيات'))+'</div><div class="ab whos" style="top:708px">'+esc(anon?orgName(x.org):(w.role||''))+'</div>';
+      if(!anon)h+='<div class="ab sig">'+(w.sig_url?'<img alt="التوقيع" src="'+esc(w.sig_url)+'">':'<span class="st">'+esc(w.sig_text||w.name||'')+'</span>')+'<small>'+(w.published_at?dateAr(w.published_at):'')+'</small></div>';
+      if(!src&&MENTOR_SELF)h+='<button class="ab mbtn" data-act="mentor" data-org="'+esc(x.org)+'">للأخصائيات: تعديل الكلمة</button>';
     }else{
-      h+='<div class="ab empty"><p>لم تُنشر كلمة الأخصائيات الاجتماعيات بعد.<br>يمكن أن تكون مكتوبة أو صوتية.</p><button class="btnm" data-act="mentor" data-org="'+esc(x.org)+'">أضف الكلمة — كتابةً أو صوتاً</button></div>';
+      h+='<div class="ab empty"><p>'+(MENTOR_SELF?'لم تُنشر كلمة الأخصائيات الاجتماعيات بعد.<br>يمكن أن تكون مكتوبة أو صوتية.':'ستُنشر كلمة الأخصائيات الاجتماعيات هنا قريباً.')+'</p>'+(MENTOR_SELF?'<button class="btnm" data-act="mentor" data-org="'+esc(x.org)+'">أضف الكلمة — كتابةً أو صوتاً</button>':'')+'</div>';
     }
   }else if(x.t==='filler'){
     h+='<div class="ab center" style="top:360px;font:400 30px Amiri,serif;color:#B8933F">✦</div><div class="ab center ink" style="top:410px;font:400 20px/1.9 Amiri,serif;color:#6A5F63">التعلّم في الميدان يبدأ من الإصغاء</div>';
@@ -435,9 +454,9 @@ function drawPage(g,p,redraw){
       if(H.audio){const aT=H.video?452:150;g.fillStyle='rgba(126,21,50,.06)';rr(g,48,aT,504,80,12);g.fill();g.fillStyle='#B8933F';g.font='600 13px "IBM Plex Sans Arabic"';g.textAlign='right';g.fillText('كلمة صوتية · استمع إليها',538,aT+12);g.fillStyle='#7E1532';g.beginPath();g.arc(520,aT+54,15,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(515,aT+46);g.lineTo(527,aT+54);g.lineTo(515,aT+62);g.fill();g.fillStyle='rgba(126,21,50,.25)';g.fillRect(64,aT+52,430,4)}
       const bT=headBodyTop(H);if(H.body){g.font=F.q;g.fillStyle='#2a2226';txt(g,H.body,552,bT,504,34,Math.floor((680-bT)/34))}g.font=F.who;g.fillStyle='#191417';g.textAlign='right';g.fillText(H.name||W.sig||'',552,700);g.font=F.sm;g.fillStyle='#6A5F63';g.fillText(H.role||'',552,734)}
   }else if(x.t==='index'){lab('الفهرس');ttl('المؤسسات التدريبية');g.font='400 14px "IBM Plex Sans Arabic"';g.fillStyle='#6A5F63';g.textAlign='right';g.fillText('اختر جناحاً للانتقال إليه مباشرة',552,140);
-    const rows=FRONT_ROWS().concat((DATA.orgs||[]).map(o=>({name:o.org,page:ORG_START[o.org]})));const rh=rows.length>11?40:50;
-    rows.forEach((r,i)=>{const y=186+i*rh+22;r={name:orgName(r.name),page:r.page};g.globalAlpha=r.page==null?.6:1;g.strokeStyle='#B8933F';g.lineWidth=1.5;g.beginPath();g.arc(538,y,14,0,7);g.stroke();g.fillStyle='#7E1532';g.font='600 12px "IBM Plex Sans Arabic"';g.textAlign='center';g.textBaseline='middle';g.fillText(AR(i+1),538,y+1);
-      g.font='600 16px "Noto Kufi Arabic"';g.fillStyle='#191417';g.textAlign='right';g.fillText(r.name,512,y);const tw=g.measureText(r.name).width;g.font='500 14px "IBM Plex Sans Arabic"';g.fillStyle='#6A5F63';g.textAlign='left';g.fillText(r.page==null?'قريباً':AR(r.page+1),54,y);
+    const rows=FRONT_ROWS().concat((DATA.orgs||[]).map(o=>({name:o.org,page:ORG_START[o.org]})));const rh=Math.min(50,Math.floor(584/rows.length)),cmp=rh<40;
+    rows.forEach((r,i)=>{const y=186+i*rh+Math.round(rh/2);r={name:orgName(r.name),page:r.page};g.globalAlpha=r.page==null?.6:1;g.strokeStyle='#B8933F';g.lineWidth=1.5;g.beginPath();g.arc(538,y,cmp?11:14,0,7);g.stroke();g.fillStyle='#7E1532';g.font=(cmp?'600 11px':'600 12px')+' "IBM Plex Sans Arabic"';g.textAlign='center';g.textBaseline='middle';g.fillText(AR(i+1),538,y+1);
+      g.font=(cmp?'600 14px':'600 16px')+' "Noto Kufi Arabic"';g.fillStyle='#191417';g.textAlign='right';g.fillText(r.name,512,y);const tw=g.measureText(r.name).width;g.font='500 14px "IBM Plex Sans Arabic"';g.fillStyle='#6A5F63';g.textAlign='left';g.fillText(r.page==null?'قريباً':AR(r.page+1),54,y);
       g.strokeStyle='#c9bba5';g.setLineDash([2,4]);g.beginPath();g.moveTo(84,y+6);g.lineTo(500-tw,y+6);g.stroke();g.setLineDash([]);g.textBaseline='top';g.globalAlpha=1});
   }else if(x.t==='org'||x.t==='end'){lab(x.t==='org'?'جناح المؤسسة':'الخاتمة');if(x.demo)demo();
     g.strokeStyle='#B8933F';g.lineWidth=2;g.beginPath();g.arc(300,210,56,0,7);g.stroke();g.lineWidth=.8;g.beginPath();g.arc(300,210,48,0,7);g.stroke();
@@ -454,10 +473,10 @@ function drawPage(g,p,redraw){
     if(w){if(w.is_demo)demo();const hasA=!!w.audio,top0=hasA?(w.body?286:210):200;
       if(hasA){g.fillStyle='rgba(126,21,50,.06)';rr(g,48,190,504,80,12);g.fill();g.fillStyle='#B8933F';g.font='600 13px "IBM Plex Sans Arabic"';g.textAlign='right';g.fillText('كلمة صوتية · استمع إليها',538,202);g.fillStyle='#7E1532';g.beginPath();g.arc(520,244,15,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(515,236);g.lineTo(527,244);g.lineTo(515,252);g.fill();g.fillStyle='rgba(126,21,50,.25)';g.fillRect(64,242,430,4)}
       if(w.body){g.font=F.q;g.fillStyle='#2a2226';txt(g,w.body,552,top0,504,34,Math.floor((630-top0)/34))}
-      g.fillStyle='rgba(184,147,63,.5)';g.fillRect(48,650,504,1);g.font=F.who;g.fillStyle='#191417';g.textAlign='right';g.fillText(w.name||'الأخصائيات الاجتماعيات',552,678);g.font=F.sm;g.fillStyle='#6A5F63';g.fillText(w.role||'',552,710);
+      g.fillStyle='rgba(184,147,63,.5)';g.fillRect(48,650,504,1);g.font=F.who;g.fillStyle='#191417';g.textAlign='right';const anon=w.consent==='org_only';g.fillText(anon?'الأخصائيات الاجتماعيات':(w.name||'الأخصائيات الاجتماعيات'),552,678);g.font=F.sm;g.fillStyle='#6A5F63';g.fillText(anon?orgName(x.org):(w.role||''),552,710);if(!anon){
       if(w.sig_url){const o=loadImg(w.sig_url,redraw);if(o&&o.ready){const im=o.img,s=Math.min(220/im.naturalWidth,66/im.naturalHeight);g.globalCompositeOperation='multiply';g.drawImage(im,163-im.naturalWidth*s/2,676,im.naturalWidth*s,im.naturalHeight*s);g.globalCompositeOperation='source-over'}}
-      else{g.font='400 32px "Aref Ruqaa"';g.fillStyle='#7E1532';g.textAlign='center';g.fillText(w.sig_text||w.name||'',163,680)}
-    }else{g.font='400 17px "IBM Plex Sans Arabic"';g.fillStyle='#6A5F63';txt(g,'لم تُنشر كلمة الأخصائيات الاجتماعيات بعد.\nيمكن أن تكون مكتوبة أو صوتية.',300,300,460,30,3,'center')}
+      else{g.font='400 32px "Aref Ruqaa"';g.fillStyle='#7E1532';g.textAlign='center';g.fillText(w.sig_text||w.name||'',163,680)}}
+    }else{g.font='400 17px "IBM Plex Sans Arabic"';g.fillStyle='#6A5F63';txt(g,'ستُنشر كلمة الأخصائيات الاجتماعيات هنا قريباً.',300,300,460,30,3,'center')}
   }else if(x.t==='filler'){g.textAlign='center';g.font='400 30px Amiri';g.fillStyle='#B8933F';g.fillText('✦',300,360);g.font='400 20px Amiri';g.fillStyle='#6A5F63';g.fillText('التعلّم في الميدان يبدأ من الإصغاء',300,414)}
   g.font=F.sm;g.fillStyle='#6A5F63';g.textAlign='center';g.fillText(AR(p+1),300,798);
   g.restore();
@@ -552,10 +571,10 @@ function drawCover(){
   gold(()=>{g.lineWidth=2.5;g.beginPath();g.arc(480,420,96,0,7);g.stroke();g.lineWidth=1;g.beginPath();g.arc(480,420,82,0,7);g.stroke();
     g.lineWidth=4;g.beginPath();g.moveTo(430,460);g.lineTo(430,410);g.lineTo(480,384);g.lineTo(530,410);g.lineTo(530,460);g.moveTo(422,464);g.lineTo(538,464);[448,468,492,512].forEach(x=>{g.moveTo(x,458);g.lineTo(x,418)});g.stroke()});
   g.direction='rtl';g.textAlign='center';g.textBaseline='middle';
-  gold(()=>{g.font='700 46px "Noto Kufi Arabic"';g.fillText('الخدمة الاجتماعية',480,220)});
-  gold(()=>{g.font='700 66px "Noto Kufi Arabic"';g.fillText('معرض إنجازات الطالبات',480,640);g.font='700 56px "Noto Kufi Arabic"';g.fillText('في التدريب الميداني',480,750)});
+  gold(()=>{g.font='700 44px "Noto Kufi Arabic"';g.fillText('قسم العلوم الاجتماعية',480,220)});
+  gold(()=>{g.font='700 66px "Noto Kufi Arabic"';g.fillText('معرض إنجازات',480,640);g.font='700 66px "Noto Kufi Arabic"';g.fillText('التدريب الميداني',480,750)});
   gold(()=>g.fillRect(380,830,200,2));
-  gold(()=>{g.font='600 46px "IBM Plex Sans Arabic"';g.fillText('خريف ٢٠٢٦',480,910);g.font='500 30px "IBM Plex Sans Arabic"';g.fillText('قسم العلوم الاجتماعية · جامعة قطر',480,1200)});
+  gold(()=>{g.font='600 36px "IBM Plex Sans Arabic"';g.fillText('الخدمة الاجتماعية · علم النفس',480,905);g.font='600 42px "IBM Plex Sans Arabic"';g.fillText('خريف ٢٠٢٦',480,975);g.font='500 32px "IBM Plex Sans Arabic"';g.fillText('جامعة قطر',480,1200)});
   return c;
 }
 function drawEndpaper(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#e9dcc3';g.fillRect(0,0,512,512);g.strokeStyle='rgba(126,21,50,.22)';g.lineWidth=2;
@@ -681,7 +700,7 @@ function onSettled(){fillOverlay();three.dirty=true;disposeFarTextures();afterCh
 function next(){if(mobile()&&st.turned>0&&st.focus==='R'&&st.turned<=L){st.focus='L';if(st.mode==='3d'){fillOverlay();camTo('read',650)}else renderSimple();afterChange();return}goSpread(st.turned+1,{focus:'R'})}
 function prev(){if(mobile()&&st.turned>0&&st.focus==='L'){st.focus='R';if(st.mode==='3d'){fillOverlay();camTo('read',650)}else renderSimple();afterChange();return}goSpread(st.turned-1,{focus:mobile()&&st.turned>1?'L':'R'})}
 function goPage(p){const k=spreadOfPage(p);goSpread(k,{focus:p===2*k-2?'R':'L'})}
-function goOrg(org){if(org==='head')return goPage(0);if(org==='coord')return goPage(1);if(org==='acad')return goPage(2);if(ORG_START[org]!=null)goPage(ORG_START[org])}
+function goOrg(org){if(org==='head')return goPage(0);if(org==='coord')return goPage(1);if(ORG_START[org]!=null)goPage(ORG_START[org])}
 
 /* ===== corner drag ===== */
 let ray,ndc,drag=null;
@@ -728,7 +747,7 @@ function initDrag(){
 function renderSimple(){
   const sp=$('#spread'),k=st.turned,mob=mobile();let h='';
   const page=(p,cls)=>'<div class="spage '+cls+'"><div class="pg" style="transform:none">'+pageHTML(p)+'</div></div>';
-  if(k===0)h='<div class="spage cover"><div><p style="font:700 22px Noto Kufi Arabic,sans-serif;margin-bottom:14px">الخدمة الاجتماعية</p><h1>معرض إنجازات الطالبات في التدريب الميداني</h1><p>خريف ٢٠٢٦ · جامعة قطر</p><p style="margin-top:28px"><button class="cta" data-open="1">المعرض الافتراضي</button></p></div></div>';
+  if(k===0)h='<div class="spage cover"><div><p style="font:700 22px Noto Kufi Arabic,sans-serif;margin-bottom:14px">قسم العلوم الاجتماعية</p><h1>معرض إنجازات التدريب الميداني</h1><p>الخدمة الاجتماعية · علم النفس · خريف ٢٠٢٦</p><p style="margin-top:28px"><button class="cta" data-open="1">المعرض الافتراضي</button></p></div></div>';
   else{const r=2*k-2,l=2*k-1;
     if(mob)h=st.focus==='L'&&k<=L?page(l,'l'):page(r,'r');
     else h=page(r,'r')+(k<=L?page(l,'l'):'<div class="spage l" style="background:#e9dcc3"></div>')}
@@ -754,7 +773,7 @@ function afterChange(moving){
   document.querySelectorAll('#tocList button').forEach(b=>{const p=+b.dataset.page;b.classList.toggle('cur',b.dataset.org?!!(cur&&cur.org===b.dataset.org):spreadOfPage(p)===k)});
 }
 function buildToc(){
-  let h='<li><button data-page="0"><b>كلمة رئيس القسم</b><small>'+AR(1)+'</small></button></li><li><button data-page="1"><b>كلمة منسق البرنامج</b><small>'+AR(2)+'</small></button></li><li><button data-page="2"><b>كلمة المشرفة الأكاديمية</b><small>'+AR(3)+'</small></button></li><li><button data-page="3"><b>فهرس المؤسسات</b><small>'+AR(4)+'</small></button></li>';
+  let h='<li><button data-page="0"><b>كلمة رئيس القسم</b><small>'+AR(1)+'</small></button></li><li><button data-page="1"><b>كلمة منسق البرنامج</b><small>'+AR(2)+'</small></button></li><li><button data-page="2"><b>فهرس المؤسسات</b><small>'+AR(3)+'</small></button></li>';
   (DATA.orgs||[]).filter(o=>ORG_START[o.org]!=null).forEach(o=>{h+='<li><button data-page="'+ORG_START[o.org]+'" data-org="'+esc(o.org)+'"><b>'+esc(o.org)+'</b><small>'+AR(ORG_START[o.org]+1)+'</small></button></li>'});
   h+='<li><button data-page="'+(PAGES.length-1)+'"><b>الخاتمة</b><small>'+AR(PAGES.length)+'</small></button></li>';
   $('#tocList').innerHTML=h;
@@ -782,14 +801,14 @@ $('#vFS').onclick=()=>{const w=$('#vwrap'),v=$('#vid');if(document.fullscreenEle
 /* ===== activity details ===== */
 function openActivity(id){
   const a=(DATA.activities||[]).find(x=>String(x.id)===String(id));if(!a)return;
-  $('#actOrg').textContent=a.org+(a.kind?' · '+a.kind:'');$('#actTtl').textContent=a.title;
+  $('#actOrg').textContent=a.org+(a.kind?' · '+a.kind:'')+(a.student?' · نفّذته: '+a.student:'');$('#actTtl').textContent=a.title;
   const media=(a.media||[]).filter(m=>m&&m.src);let h='';
   if(media.length){h+='<div class="media-main" id="mMain"></div><div class="mcap" id="mCap"></div>';if(media.length>1)h+='<div class="thumbs">'+media.map((m,i)=>'<button data-mi="'+i+'" aria-label="الوسيط '+AR(i+1)+'">'+(m.type==='video'?'<span style="color:#fff;font-size:20px">▶</span>':'<img alt="" src="'+esc(srcURL(m.src))+'">')+'</button>').join('')+'</div>'}
   const sec=(t,b)=>b?'<div class="sec"><h3>'+t+'</h3><p>'+esc(b)+'</p></div>':'';
   h+=sec('هدف النشاط',a.goal)+sec('ما قامت به الطالبة',a.did)+sec('ما تعلّمته',a.learned);
   if(a.is_demo)h+='<p class="note">محتوى تجريبي للعرض، يُستبدل بالمواد المعتمدة من لوحة التحكم.</p>';
   $('#actBody').innerHTML=h;
-  const show=i=>{const m=media[i];$('#mMain').innerHTML=m.type==='video'?'<video controls playsinline src="'+esc(m.src)+'"></video>':'<img alt="'+esc(m.cap||a.title)+'" src="'+esc(srcURL(m.src))+'">';$('#mCap').textContent=m.cap||'';document.querySelectorAll('#actBody .thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+  const show=i=>{const m=media[i];$('#mMain').innerHTML=m.type==='video'?'<video controls playsinline controlslist="nodownload" disablepictureinpicture src="'+esc(m.src)+'"></video>':'<img alt="'+esc(m.cap||a.title)+'" src="'+esc(srcURL(m.src))+'">';$('#mCap').textContent=m.cap||'';document.querySelectorAll('#actBody .thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i))};
   if(media.length)show(0);
   $('#actBody').onclick=e=>{const b=e.target.closest('[data-mi]');if(b)show(+b.dataset.mi)};
   openOv('actOv');
@@ -797,7 +816,7 @@ function openActivity(id){
 
 /* ===== field supervisor editor (per-institution code) ===== */
 const MEN={org:null,code:null,data:null,sigMode:'text',sigUrl:''};
-function openMentor(org){$('#menOv header small').textContent='للأخصائيات الاجتماعيات';
+function openMentor(org){MEN.admin=false;$('#menOv header small').textContent='للأخصائيات الاجتماعيات';
   MEN.org=org||null;MEN.code=null;
   const orgs=(DATA.orgs||[]).map(o=>o.org);
   $('#menTtl').textContent=org?WORD_TTL+' '+orgPrep(org):WORD_TTL;
@@ -813,7 +832,7 @@ async function mentorLogin(){
   const org=MEN.org||$('#mOrg').value,code=$('#mCode').value.trim(),msg=$('#mMsg');
   if(!/^\d{6}$/.test(code)){msg.className='msg err';msg.textContent='الرمز ٦ أرقام.';return}
   msg.className='msg';msg.textContent='جارٍ التحقق…';
-  try{const d=await rpc('book_mentor_get',{p_org:org,p_code:code});MEN.org=org;MEN.code=code;MEN.data=d||{};sset('mcode:'+org,code);mentorForm()}
+  try{const d=await rpc('book_mentor_get',{p_org:org,p_code:code});MEN.org=org;MEN.code=code;MEN.data=d||{};UPCTX={type:'mentor',org,code};sset('mcode:'+org,code);mentorForm()}
   catch(e){msg.className='msg err';msg.textContent=errMsg(e)}
 }
 function mentorForm(){
@@ -821,7 +840,8 @@ function mentorForm(){
   MEN.mode=src.mode==='voice'||src.audio?'voice':'text';MEN.audio=src.audio||'';
   $('#menTtl').textContent=WORD_TTL+' '+orgPrep(MEN.org);
   $('#menBody').innerHTML='<div class="f">'+
-   '<p class="note" style="margin:0">'+(d.published?'لديك كلمة منشورة'+(d.published_at?' منذ '+dateAr(d.published_at):'')+'. التعديلات تُحفظ مسودة ولا تظهر للزوار حتى تضغط «نشر».':'لم تُنشر كلمتك بعد.')+(d.draft&&d.draft.saved_at?' آخر حفظ للمسودة: '+new Date(d.draft.saved_at).toLocaleString('ar-QA')+'.':'')+'</p>'+
+   '<div class="howbox"><b>قبل الكتابة:</b><ul><li>كلمة قصيرة بين ٨٠ و١٥٠ كلمة عن تجربتكم في الإشراف على الطالبات أو انطباعكم عن الأنشطة.</li><li>لا تُذكر أسماء الطالبات ولا المستفيدين ولا تفاصيل حالات فردية.</li><li>يمكن أن تكون الكلمة مكتوبة أو صوتية، مع توقيع مكتوب أو صورة توقيع.</li><li>تُرسل الكلمة إلى منسقة المعرض للمراجعة، وتظهر في المعرض بعد اعتمادها.</li></ul></div>'+
+   '<p class="note" style="margin:0">'+(d.pending?'<b style="color:#8a6a1f">كلمتكم بانتظار المراجعة'+(d.pending_at?' منذ '+dateAr(d.pending_at):'')+'.</b> ':'')+(d.review_note?'<b style="color:var(--danger)">أُعيدت الكلمة للتعديل: '+esc(d.review_note)+'</b> ':'')+(d.published?'الكلمة المنشورة حالياً ظاهرة في المعرض'+(d.published_at?' منذ '+dateAr(d.published_at):'')+'. ':'لم تُنشر كلمة بعد. ')+(d.draft&&d.draft.saved_at?'آخر حفظ للمسودة: '+new Date(d.draft.saved_at).toLocaleString('ar-QA')+'.':'')+'</p>'+
    '<div class="row2"><label>الاسم كما يظهر (اختياري)<input id="mName" maxlength="80" value="'+esc(src.name||'')+'" placeholder="الأخصائيات الاجتماعيات"></label><label>الصفة<input id="mRole" maxlength="120" value="'+esc(src.role||'')+'" placeholder="أخصائيات اجتماعيات"></label></div>'+
    '<div><div style="font:600 13px \'IBM Plex Sans Arabic\';margin-bottom:6px">نوع الكلمة</div><div class="seg" role="group" aria-label="نوع الكلمة"><button type="button" id="mdT">كلمة مكتوبة</button><button type="button" id="mdV">كلمة صوتية</button></div></div>'+
    '<div id="voiceBox" class="f" style="border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper)">'+
@@ -830,9 +850,11 @@ function mentorForm(){
    '<label><span id="bodyLab">نص الكلمة</span><textarea id="mBody" maxlength="2500" rows="7">'+esc(src.body||'')+'</textarea><small class="note" id="mCount"></small></label>'+
    '<div><div style="font:600 13px \'IBM Plex Sans Arabic\';margin-bottom:6px">التوقيع</div><div class="seg" role="group" aria-label="طريقة التوقيع"><button type="button" id="sgT">توقيع مكتوب</button><button type="button" id="sgI">صورة توقيع</button></div></div>'+
    '<div id="sgTBox"><label>اكتب توقيعك<input id="mSig" maxlength="60" value="'+esc(src.sig_text||'')+'"></label></div>'+
-   '<div id="sgIBox"><label>ارفع صورة التوقيع (PNG بخلفية شفافة أو بيضاء، حتى ٢ م.ب)<input type="file" id="mSigFile" accept="image/png,image/jpeg,image/webp"></label></div>'+
-   '<div class="sigprev" id="sigPrev"></div><div class="msg" id="mMsg2" aria-live="polite"></div>'+
-   '<div class="btns"><button class="b" id="mDraft">حفظ كمسودة</button><button class="b" id="mPrev">معاينة</button><button class="b p" id="mPub">نشر الكلمة</button></div><div id="mPv"></div></div>';
+   '<div id="sgIBox"><label class="b" style="display:inline-flex;cursor:pointer;width:max-content">اختيار صورة التوقيع (PNG أو JPG، حتى ٢ م.ب)<input type="file" id="mSigFile" accept="image/png,image/jpeg,image/webp" style="display:none"></label></div>'+
+   '<div class="sigprev" id="sigPrev"></div>'+
+   '<fieldset class="consent"><legend>الموافقة على الظهور (إلزامية للإرسال)</legend><label><input type="radio" name="mCons" value="full" '+(src.consent==='full'?'checked':'')+'> أوافق على إظهار اسمي وصفتي واسم المؤسسة مع الكلمة في المعرض</label><label><input type="radio" name="mCons" value="org_only" '+(src.consent==='org_only'?'checked':'')+'> أوافق على نشر الكلمة باسم المؤسسة فقط، دون اسمي وصفتي وتوقيعي</label></fieldset>'+
+   '<div class="msg" id="mMsg2" aria-live="polite"></div>'+
+   '<div class="btns"><button class="b" id="mDraft">حفظ كمسودة</button><button class="b" id="mPrev">معاينة</button><button class="b p" id="mPub">إرسال للمراجعة</button></div><div id="mPv"></div></div>';
   const upd=()=>{$('#sgT').classList.toggle('on',MEN.sigMode==='text');$('#sgI').classList.toggle('on',MEN.sigMode==='img');$('#sgTBox').style.display=MEN.sigMode==='text'?'':'none';$('#sgIBox').style.display=MEN.sigMode==='img'?'':'none';
     $('#sigPrev').innerHTML=MEN.sigMode==='img'?(MEN.sigUrl?'<img alt="معاينة التوقيع" src="'+esc(MEN.sigUrl)+'">':'<span class="note">لم تُرفع صورة بعد</span>'):'<span class="st">'+esc($('#mSig').value||$('#mName').value||'')+'</span>';
     $('#mCount').textContent=AR($('#mBody').value.length)+' / ٢٥٠٠';
@@ -863,18 +885,20 @@ function mentorForm(){
     $('#mPv').innerHTML='<p class="note">معاينة الصفحة كما ستظهر في المعرض:</p><div class="pvwrap"><div class="pvbox"><div class="pg" style="transform:scale(.5)">'+pageHTML(0,{t:'word',org:MEN.org,w})+'</div></div></div>'};
   upd();
 }
-function mentorPayload(){return{mode:MEN.mode,audio:MEN.mode==='voice'?MEN.audio:'',name:$('#mName').value.trim(),role:$('#mRole').value.trim(),body:$('#mBody').value.trim(),sig_text:MEN.sigMode==='text'?$('#mSig').value.trim():'',sig_url:MEN.sigMode==='img'?MEN.sigUrl:''}}
+function mentorPayload(){const c=document.querySelector('input[name=mCons]:checked');return{consent:c?c.value:'',mode:MEN.mode,audio:MEN.mode==='voice'?MEN.audio:'',name:$('#mName').value.trim(),role:$('#mRole').value.trim(),body:$('#mBody').value.trim(),sig_text:MEN.sigMode==='text'?$('#mSig').value.trim():'',sig_url:MEN.sigMode==='img'?MEN.sigUrl:''}}
 async function mentorSave(pub){
   const m=$('#mMsg2'),w=mentorPayload();
   if(MEN.rec){m.className='msg err';m.textContent='أوقف التسجيل أولاً.';return}
   if(pub&&w.mode==='voice'&&!w.audio){m.className='msg err';m.textContent='سجّل الكلمة الصوتية أو ارفع ملفاً قبل النشر.';return}
   if(pub&&w.mode==='text'&&!w.body){m.className='msg err';m.textContent='اكتب نص الكلمة قبل النشر.';$('#mBody').focus();return}
-  if(pub&&!confirm('ستظهر الكلمة للزوار في المعرض الافتراضي باسم مؤسستك. نشر الآن؟'))return;
-  m.className='msg';m.textContent=pub?'جارٍ النشر…':'جارٍ الحفظ…';
+  if(pub&&!w.consent){m.className='msg err';m.textContent='اختر خيار الموافقة على الظهور قبل الإرسال.';return}
+  if(pub&&!MEN.admin&&!confirm('ستُرسل الكلمة إلى منسقة المعرض للمراجعة، وتظهر بعد اعتمادها. إرسال الآن؟'))return;
+  m.className='msg';m.textContent=pub?'جارٍ الإرسال…':'جارٍ الحفظ…';
   const bs=document.querySelectorAll('#menBody .btns .b');bs.forEach(b=>b.disabled=true);
   try{await rpc('book_mentor_save',{p_org:MEN.org,p_code:MEN.code,p_payload:w,p_publish:pub});
-    m.className='msg ok';m.textContent=pub?'نُشرت الكلمة. ستجدها في صفحة مؤسستك.':'حُفظت المسودة. يمكنك العودة لاحقاً بالرمز نفسه.';
-    if(pub){const org=MEN.org;await reload();setTimeout(()=>{closeOv('menOv');const p=PAGES.findIndex(x=>x.t==='word'&&x.org===org);if(p>=0)goPage(p)},800)}
+    if(pub&&MEN.admin&&ADM.pass)await rpc('book_word_review',{p_pass:ADM.pass,p_org:MEN.org,p_action:'approve',p_note:null});
+    m.className='msg ok';m.textContent=pub?(MEN.admin?'نُشرت الكلمة.':'أُرسلت الكلمة إلى منسقة المعرض للمراجعة، وستظهر في المعرض بعد اعتمادها. شكراً لكم.'):'حُفظت المسودة. يمكنك العودة لاحقاً بالرمز نفسه.';
+    if(pub&&MEN.admin){const org=MEN.org;await reload();setTimeout(()=>{closeOv('menOv');const p=PAGES.findIndex(x=>x.t==='word'&&x.org===org);if(p>=0)goPage(p)},800)}
   }catch(e){m.className='msg err';m.textContent=errMsg(e)}
   finally{bs.forEach(b=>b.disabled=false)}
 }
@@ -895,17 +919,109 @@ async function recAudio(btn,lab,done){
   rec.start();btn.textContent='■ إيقاف';
 }
 
+/* coordinator writes an institution word from the control panel (no code typed) */
+async function adminWord(org){const c=(ADM.d.codes||[]).find(x=>x.org===org);if(!c){toast('لا يوجد رمز لهذه المؤسسة');return}
+  closeOv('admOv');openMentor(org);MEN.admin=true;$('#mCode').value=c.code;await mentorLogin()}
+/* ===== academic supervisors: personal link -> submit students' initiatives for review ===== */
+const ACAD={token:null,me:null,edit:null};
+const SUB_STATUS={new:['بانتظار المراجعة','tag dm'],approved:['منشورة في المعرض','tag pub'],returned:['أُعيدت للتعديل','tag'],rejected:['لم تُعتمد','tag']};
+async function acadOpen(token){
+  ACAD.token=token;UPCTX={type:'acad',token};
+  $('#menOv header small').textContent='المشرف الأكاديمي';$('#menTtl').textContent='مبادرات الطالبات';
+  $('#menBody').innerHTML='<p class="note">جارٍ التحميل…</p>';openOv('menOv');
+  try{ACAD.me=await rpc('book_acad_me',{p_token:token});acadList()}catch(e){$('#menBody').innerHTML='<p class="msg err">'+esc(errMsg(e))+'</p>'}
+}
+function acadList(){
+  const me=ACAD.me;$('#menTtl').textContent='مبادرات الطالبات — '+me.name;
+  const items=me.items||[];
+  $('#menBody').innerHTML='<div class="howbox"><b>طريقة الرفع:</b><ul><li>أضف كل نشاط أو مبادرة على حدة، مع المؤسسة والنوع والهدف ودور الطالبة.</li><li>اكتب اسم الطالبة <b>بالأحرف الأولى</b> (مثال: ر. م.)، والاسم كاملاً فقط إذا وافقت الطالبة.</li><li>حتى ٤ صور لكل نشاط: الأدوات والمكان والمواد فقط، <b>بلا وجوه ولا أسماء</b> ولا ما يكشف حالة فردية. تُضاف العلامة المائية تلقائياً.</li><li>تُراجع منسقة المعرض كل نشاط قبل نشره، وقد تعيده إليك مع ملاحظة.</li></ul></div>'+
+    '<div class="btns" style="margin:0 0 12px"><button class="b p" id="acNew">+ مبادرة جديدة</button></div>'+
+    (items.length?'<div class="lst">'+items.map(it=>{const s=SUB_STATUS[it.status]||[it.status,'tag'];
+      return '<div class="it" style="display:grid;gap:4px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>'+esc(it.title)+'</b><span class="'+s[1]+'">'+s[0]+'</span>'+((it.status==='new'||it.status==='returned')?'<button class="b" data-aedit="'+it.id+'">تعديل</button>':'')+'</div><small>'+esc(orgName(it.org))+(it.kind?' · '+esc(it.kind):'')+(it.student?' · '+esc(it.student)+(it.student_consent==='full'?' (بموافقتها)':''):'')+'</small>'+(it.note?'<small style="color:var(--danger)">ملاحظة المراجعة: '+esc(it.note)+'</small>':'')+'</div>'}).join('')+'</div>':'<p class="note">لم ترفع أي مبادرة بعد.</p>');
+  $('#acNew').onclick=()=>acadForm(null);
+  $('#menBody').onclick=e=>{const b=e.target.closest('[data-aedit]');if(b)acadForm((ACAD.me.items||[]).find(x=>String(x.id)===b.dataset.aedit))};
+}
+function acadForm(it){
+  it=it||{org:'',title:'',kind:'',student:'',goal:'',did:'',learned:'',media:[]};
+  const media=(it.media||[]).map(m=>Object.assign({},m));
+  const orgs=(DATA.orgs||[]).map(o=>o.org);const kinds=['نشاط وقائي','نشاط علاجي','نشاط تنموي'];
+  $('#menBody').onclick=null;
+  $('#menBody').innerHTML='<div class="f">'+
+    '<div class="row2"><label>المؤسسة التدريبية<select id="aOrg"><option value="">— اختر —</option>'+orgs.map(o=>'<option value="'+esc(o)+'" '+(o===it.org?'selected':'')+'>'+esc(orgName(o))+'</option>').join('')+'</select></label>'+
+    '<label>نوع النشاط<select id="aKind"><option value="">— اختر —</option>'+kinds.map(k=>'<option '+(k===it.kind?'selected':'')+'>'+k+'</option>').join('')+'<option value="أخرى" '+(it.kind&&kinds.indexOf(it.kind)<0?'selected':'')+'>أخرى</option></select></label></div>'+
+    '<label>عنوان النشاط أو المبادرة<input id="aTitle" maxlength="140" value="'+esc(it.title)+'"></label>'+
+    '<label>اسم الطالبة كما يُنشر (الأحرف الأولى، أو الاسم كاملاً بموافقتها)<input id="aStudent" maxlength="60" value="'+esc(it.student)+'" placeholder="مثال: ر. م."></label>'+
+    '<fieldset class="consent"><legend>موافقة الطالبة على نشر اسمها (إلزامية إذا كُتب اسم)</legend><label><input type="radio" name="aSc" value="initials" '+(it.student_consent!=='full'?'checked':'')+'> يُنشر بالأحرف الأولى فقط</label><label><input type="radio" name="aSc" value="full" '+(it.student_consent==='full'?'checked':'')+'> تم الحصول على موافقة الطالبة على نشر اسمها كاملاً</label></fieldset>'+
+    '<label>هدف النشاط<textarea id="aGoal" rows="3">'+esc(it.goal)+'</textarea></label>'+
+    '<label>دور الطالبة وما قامت به<textarea id="aDid" rows="4">'+esc(it.did)+'</textarea></label>'+
+    '<label>ما تعلّمته الطالبة أو كلمتها عن الفائدة المهنية (اختياري)<textarea id="aLearn" rows="2">'+esc(it.learned)+'</textarea></label>'+
+    '<div><div style="font:600 13px \'IBM Plex Sans Arabic\';margin-bottom:6px">صور النشاط (حتى ٤)</div><div class="mlist" id="aMedia"></div><label class="b" style="display:inline-flex;cursor:pointer;width:max-content;margin-top:8px">+ اختيار صور<input type="file" id="aFiles" multiple accept="image/*" style="display:none"></label></div>'+
+    '<label class="note" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="aConfirm"> <span>أؤكد أن الصور لا تظهر فيها وجوه ولا أسماء طالبات أو مستفيدين، وأن الوصف لا يتضمن تفاصيل حالات فردية، وأن اسم الطالبة مكتوب وفق موافقتها.</span></label>'+
+    '<div class="msg" id="aMsg" aria-live="polite"></div><div class="btns"><button class="b p" id="aSend">إرسال للمراجعة</button><button class="b" id="aBack">رجوع</button></div></div>';
+  const draw=()=>{$('#aMedia').innerHTML=media.map((m,i)=>'<div class="mitem"><img alt="" src="'+esc(m.src)+'"><button data-rm="'+i+'">إزالة</button></div>').join('')||'<span class="note">لا توجد صور</span>'};draw();
+  $('#aMedia').onclick=e=>{const i=e.target.dataset.rm;if(i!=null){media.splice(+i,1);draw()}};
+  $('#aFiles').onchange=async e=>{const fs=[...e.target.files].slice(0,4-media.length);const m=$('#aMsg');m.className='msg';
+    for(const f of fs){if(f.size>15e6){toast('صورة أكبر من ١٥ م.ب');continue}m.textContent='جارٍ رفع الصور وإضافة العلامة المائية…';try{media.push({type:'image',src:await upload(f,'sub'),cap:''});draw()}catch(er){m.className='msg err';m.textContent=errMsg(er)}}
+    if(m.className==='msg')m.textContent='';e.target.value=''};
+  $('#aBack').onclick=acadList;
+  $('#aSend').onclick=async()=>{const m=$('#aMsg');const p={org:$('#aOrg').value,kind:$('#aKind').value,title:$('#aTitle').value.trim(),student:$('#aStudent').value.trim(),student_consent:(document.querySelector('input[name=aSc]:checked')||{}).value||'',goal:$('#aGoal').value,did:$('#aDid').value,learned:$('#aLearn').value,media,confirm:$('#aConfirm').checked};
+    if(!p.org||!p.title){m.className='msg err';m.textContent='اختر المؤسسة واكتب عنوان النشاط.';return}
+    if(!p.confirm){m.className='msg err';m.textContent='أكّد ضوابط الصور والخصوصية قبل الإرسال.';return}
+    if(p.student&&p.student_consent==='initials'&&/[ء-ي]{3,}/.test(p.student)){m.className='msg err';m.textContent='اخترت النشر بالأحرف الأولى، لكن الاسم مكتوب كاملاً. اكتب الأحرف الأولى (مثال: ر. م.) أو اختر خيار موافقة الطالبة.';return}
+    $('#aSend').disabled=true;m.className='msg';m.textContent='جارٍ الإرسال…';
+    try{await rpc('book_acad_submit',{p_token:ACAD.token,p_id:it.id||null,p_payload:p});ACAD.me=await rpc('book_acad_me',{p_token:ACAD.token});toast('أُرسلت المبادرة للمراجعة. شكراً لك.');acadList()}
+    catch(e){m.className='msg err';m.textContent=errMsg(e);$('#aSend').disabled=false}};
+}
+
+/* control panel: review queue (initiatives + field supervisor words) */
+function admReview(T,R){
+  const subs=(R.subs||[]),newS=subs.filter(s=>s.status==='new'),done=subs.filter(s=>s.status!=='new'),words=R.words||[];
+  const mediaHTML=m=>(m||[]).map(x=>'<a href="'+esc(x.src)+'" target="_blank" rel="noopener"><img alt="" src="'+esc(x.src)+'" style="width:110px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"></a>').join(' ');
+  let h='<h3 style="margin:0 0 8px;font:600 15px Noto Kufi Arabic">مبادرات بانتظار المراجعة ('+AR(newS.length)+')</h3>';
+  h+=newS.length?'<div class="lst">'+newS.map(s=>'<div class="it" style="display:grid;gap:6px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>'+esc(s.title)+'</b><span class="tag">'+esc(orgName(s.org))+'</span>'+(s.kind?'<span class="tag">'+esc(s.kind)+'</span>':'')+'<small>من: '+esc(s.sup_name)+'</small></div>'+
+    (s.student?'<small>الطالبة: '+esc(s.student)+' — '+(s.student_consent==='full'?'<b>تم الحصول على موافقتها على نشر اسمها كاملاً</b>':'بالأحرف الأولى')+'</small>':'')+(s.goal?'<small><b>الهدف:</b> '+esc(s.goal)+'</small>':'')+(s.did?'<small><b>ما قامت به:</b> '+esc(s.did)+'</small>':'')+(s.learned?'<small><b>ما تعلّمته:</b> '+esc(s.learned)+'</small>':'')+
+    '<div>'+(mediaHTML(s.media)||'<small class="note">بلا صور</small>')+'</div><p class="note" style="margin:0">راجع كل صورة: لا وجوه ولا أسماء ولا ما يكشف حالة فردية.</p><div class="btns" style="margin:0"><button class="b p" data-sap="'+s.id+'">اعتماد ونشر</button><button class="b" data-sret="'+s.id+'">إعادة للتعديل</button><button class="b d" data-srej="'+s.id+'">رفض</button></div></div>').join('')+'</div>':'<p class="note">لا توجد مبادرات جديدة.</p>';
+  h+='<h3 style="margin:18px 0 8px;font:600 15px Noto Kufi Arabic">كلمات المشرفين الميدانيين بانتظار المراجعة ('+AR(words.length)+')</h3>';
+  h+=words.length?'<div class="lst">'+words.map(w=>{const p=w.pending||{};return '<div class="it" style="display:grid;gap:6px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>'+esc(orgName(w.org))+'</b><span class="tag '+(p.consent==='full'?'pub':'dm')+'">'+(p.consent==='full'?'وافق على إظهار الاسم والصفة':'باسم المؤسسة فقط')+'</span></div>'+
+    (p.consent==='full'?'<small>'+esc(p.name||'')+(p.role?' · '+esc(p.role):'')+'</small>':'')+(p.body?'<small style="white-space:pre-line">'+esc(p.body)+'</small>':'')+(p.audio?'<audio controls src="'+esc(p.audio)+'" style="width:100%"></audio>':'')+
+    '<div class="btns" style="margin:0"><button class="b p" data-wap="'+esc(w.org)+'">اعتماد ونشر</button><button class="b" data-wret="'+esc(w.org)+'">إعادة للتعديل</button></div></div>'}).join('')+'</div>':'<p class="note">لا توجد كلمات جديدة.</p>';
+  if(done.length)h+='<details style="margin-top:16px"><summary class="note">المبادرات التي رُوجعت ('+AR(done.length)+')</summary><div class="lst" style="margin-top:8px">'+done.map(s=>{const st=SUB_STATUS[s.status]||[s.status,'tag'];return '<div class="it"><b>'+esc(s.title)+'</b><span class="'+st[1]+'">'+st[0]+'</span><small>'+esc(orgName(s.org))+' · '+esc(s.sup_name)+'</small></div>'}).join('')+'</div></details>';
+  T.innerHTML=h;
+  T.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+    try{
+      if(b.dataset.sap){b.disabled=true;await rpc('book_sub_decide',{p_pass:ADM.pass,p_id:+b.dataset.sap,p_action:'approve',p_note:null});toast('اعتُمدت ونُشرت في المعرض');await reload()}
+      else if(b.dataset.sret){const n=prompt('ملاحظة للمشرف (ما المطلوب تعديله؟)');if(n===null)return;await rpc('book_sub_decide',{p_pass:ADM.pass,p_id:+b.dataset.sret,p_action:'return',p_note:n});toast('أُعيدت للتعديل')}
+      else if(b.dataset.srej){const n=prompt('سبب عدم الاعتماد (يظهر للمشرف)');if(n===null)return;await rpc('book_sub_decide',{p_pass:ADM.pass,p_id:+b.dataset.srej,p_action:'reject',p_note:n});toast('لم تُعتمد')}
+      else if(b.dataset.wap){b.disabled=true;await rpc('book_word_review',{p_pass:ADM.pass,p_org:b.dataset.wap,p_action:'approve',p_note:null});toast('نُشرت الكلمة');await reload()}
+      else if(b.dataset.wret){const n=prompt('ملاحظة للمشرف الميداني');if(n===null)return;await rpc('book_word_review',{p_pass:ADM.pass,p_org:b.dataset.wret,p_action:'return',p_note:n});toast('أُعيدت للتعديل')}
+      else return;
+      admRender()
+    }catch(er){toast(errMsg(er),4000);b.disabled=false}};
+}
+/* control panel: academic supervisors and their personal links */
+function admAcads(T,R){
+  const url=t=>'https://social.assessment.work/?acad='+t;
+  T.innerHTML='<p class="note">لكل مشرف أكاديمي رابط خاص يرفع منه مبادرات طالباته، وتصل إلى «بانتظار المراجعة». أرسل لكل مشرف رابطه فقط. «رابط جديد» يُبطل القديم، و«إيقاف» يمنع الرفع.</p><div class="lst">'+
+    (R.sups||[]).map(s=>'<div class="it" style="display:grid;gap:6px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>'+esc(s.name)+'</b><span class="tag '+(s.active?'pub':'')+'">'+(s.active?'فعّال':'موقوف')+'</span><small>'+AR(s.count)+' مبادرة</small></div><input readonly dir="ltr" value="'+esc(url(s.token))+'" onclick="this.select()" style="border:1px solid var(--line);border-radius:8px;padding:7px;font-size:12.5px;width:100%"><div class="btns" style="margin:0"><button class="b p" data-copy="'+esc(url(s.token))+'">نسخ الرابط</button><button class="b" data-renew="'+s.id+'">رابط جديد</button><button class="b '+(s.active?'d':'')+'" data-tog="'+s.id+'" data-on="'+(s.active?1:0)+'">'+(s.active?'إيقاف':'تفعيل')+'</button></div></div>').join('')+'</div>'+
+    '<div class="f" style="margin-top:14px"><label>إضافة مشرف أكاديمي<input id="nsName" maxlength="80" placeholder="مثال: د. …"></label><div class="btns"><button class="b" id="nsAdd">إنشاء رابط</button></div></div>';
+  const act=async(a,name,id,msg)=>{try{await rpc('book_acadsup_manage',{p_pass:ADM.pass,p_action:a,p_name:name,p_id:id});toast(msg);admRender()}catch(e){toast(errMsg(e))}};
+  $('#nsAdd').onclick=()=>{const n=$('#nsName').value.trim();if(n)act('create',n,null,'أُنشئ الرابط')};
+  T.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('نُسخ الرابط'),()=>toast('حدّد الرابط وانسخه يدوياً'))}
+    else if(b.dataset.renew&&confirm('إنشاء رابط جديد؟ يتوقف الرابط القديم.'))act('renew',null,+b.dataset.renew,'أُنشئ رابط جديد');
+    else if(b.dataset.tog)act(b.dataset.on==='1'?'disable':'enable',null,+b.dataset.tog,'تم')};
+}
 /* ===== control panel ===== */
-const ADM={pass:null,d:null,tab:'acts',edit:null};
-function openAdmin(){openOv('admOv');if(ADM.pass){admLoad();return}
-  $('#admBody').innerHTML='<div class="f" style="max-width:360px"><label>كلمة مرور المشرفة الأكاديمية<input type="password" id="aPass" autocomplete="current-password"></label><div class="msg" id="aMsg"></div><div class="btns"><button class="b p" id="aGo">دخول</button></div></div>';
-  const go=async()=>{const p=$('#aPass').value;$('#aMsg').className='msg';$('#aMsg').textContent='جارٍ التحقق…';try{ADM.d=await rpc('book_admin_get',{p_pass:p});ADM.pass=p;admRender()}catch(e){$('#aMsg').className='msg err';$('#aMsg').textContent=errMsg(e)}};
+const ADM={pass:null,d:null,tab:'review',edit:null};
+function openAdmin(){openOv('admOv');if(ADM.pass){UPCTX={type:'admin',pass:ADM.pass};admLoad();return}
+  $('#admBody').innerHTML='<div class="f" style="max-width:360px"><label>كلمة مرور مسؤول المعرض<input type="password" id="aPass" autocomplete="current-password"></label><div class="msg" id="aMsg"></div><div class="btns"><button class="b p" id="aGo">دخول</button></div></div>';
+  const go=async()=>{const p=$('#aPass').value;$('#aMsg').className='msg';$('#aMsg').textContent='جارٍ التحقق…';try{ADM.d=await rpc('book_admin_get',{p_pass:p});ADM.pass=p;UPCTX={type:'admin',pass:p};admRender()}catch(e){$('#aMsg').className='msg err';$('#aMsg').textContent=errMsg(e)}};
   $('#aGo').onclick=go;$('#aPass').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#aPass').focus(),60);
 }
 async function admLoad(){try{ADM.d=await rpc('book_admin_get',{p_pass:ADM.pass});admRender()}catch(e){toast(errMsg(e))}}
 async function admCall(fn,args,okMsg){try{const r=await rpc(fn,Object.assign({p_pass:ADM.pass},args));if(okMsg)toast(okMsg);await admLoad();await reload();return r}catch(e){toast(errMsg(e),4000);throw e}}
 function admRender(){
-  const d=ADM.d,tabs=[['acts','الأنشطة'],['orgs','المؤسسات'],['head','كلمة رئيس القسم'],['coord','كلمة منسق البرنامج'],['acad','كلمة المشرفة الأكاديمية'],['students','كلمة الطالبات للمؤسسات'],['codes','رموز الأخصائيات'],['visits','الزيارات'],['demo','المحتوى التجريبي']];
+  const d=ADM.d,tabs=[['review','بانتظار المراجعة'],['acts','الأنشطة'],['acads','المشرفون الأكاديميون'],['orgs','المؤسسات'],['head','كلمة رئيس القسم'],['coord','كلمة منسق البرنامج'],['students','كلمة الطالبات للمؤسسات'],['codes','رموز الأخصائيات'],['visits','الزيارات'],['demo','المحتوى التجريبي']];
   $('#admBody').innerHTML='<div class="tabs" role="tablist">'+tabs.map(t=>'<button role="tab" data-tab="'+t[0]+'" class="'+(ADM.tab===t[0]?'on':'')+'" aria-selected="'+(ADM.tab===t[0])+'">'+t[1]+'</button>').join('')+'</div><div id="admTab"></div>';
   $('#admBody .tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){ADM.tab=b.dataset.tab;ADM.edit=null;admRender()}};
   const T=$('#admTab'),orgNames=(d.orgs||[]).map(o=>o.org);
@@ -919,6 +1035,9 @@ function admRender(){
       if(b.dataset.ed){ADM.edit=+b.dataset.ed;admRender()}
       else if(b.dataset.pub)admCall('book_activity_publish',{p_id:+b.dataset.pub,p_published:b.dataset.v==='true'},'تم').catch(()=>{});
       else if(b.dataset.del&&confirm('حذف هذا النشاط نهائياً؟ لا يمكن التراجع.'))admCall('book_activity_delete',{p_id:+b.dataset.del},'حُذف النشاط').catch(()=>{})};
+  }else if(ADM.tab==='review'||ADM.tab==='acads'){
+    T.innerHTML='<p class="note">جارٍ التحميل…</p>';
+    rpc('book_review_list',{p_pass:ADM.pass}).then(R=>{ADM.R=R;(ADM.tab==='review'?admReview:admAcads)(T,R)}).catch(e=>{T.innerHTML='<p class="msg err">'+esc(errMsg(e))+'</p>'});
   }else if(ADM.tab==='orgs'){
     let x='<p class="note">المؤسسات المنشورة تظهر في الفهرس ولكل منها جناح في المعرض.</p><div class="lst">';
     (d.orgs||[]).forEach((o,i)=>{x+='<div class="it" style="display:grid;gap:8px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>'+esc(o.org)+'</b>'+(o.is_demo?'<span class="tag dm">تجريبي</span>':'')+'<label class="note"><input type="checkbox" data-pubo="'+i+'" '+(o.published?'checked':'')+'> منشورة</label><label class="note">الترتيب <input type="number" data-sort="'+i+'" value="'+(o.sort||0)+'" style="width:64px"></label></div><div class="f"><textarea data-bio="'+i+'" rows="3" placeholder="نبذة قصيرة عن المؤسسة">'+esc(o.bio||'')+'</textarea></div><div class="btns"><button class="b p" data-save="'+i+'">حفظ</button></div></div>'});
@@ -971,9 +1090,9 @@ function admRender(){
     rpc('book_lead_codes',{p_pass:ADM.pass}).then(drawLead).catch(e=>{$('#leadCodes').textContent=errMsg(e)});
     setTimeout(()=>{const lc=$('#leadCodes');if(lc)lc.onclick=e=>{const cp=e.target.closest('[data-lcopy]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(cp.dataset.lcopy).then(()=>toast('نُسخ الرابط'),()=>toast('حدّدي الرابط وانسخيه يدوياً'));return}
       const b=e.target.closest('[data-lreset]');if(b&&confirm('إنشاء رابط جديد؟ يتوقف الرابط القديم عن العمل.'))rpc('book_lead_codes',{p_pass:ADM.pass,p_reset:b.dataset.lreset}).then(c=>{drawLead(c);toast('أُنشئ رابط جديد')}).catch(er=>toast(errMsg(er)))}},0);
-    (d.codes||[]).forEach(c=>{const w=ws[c.org];x+='<div class="it"><b>'+esc(c.org)+'</b><code style="font-size:16px;letter-spacing:2px">'+esc(c.code)+'</code>'+(w&&w.published?'<span class="tag pub">كلمة منشورة</span>':w&&w.has_draft?'<span class="tag">مسودة</span>':'<span class="tag">لا كلمة</span>')+'<button class="b" data-reset="'+esc(c.org)+'">رمز جديد</button>'+(w&&w.published?'<button class="b d" data-hide="'+esc(c.org)+'">إخفاء الكلمة</button>':'')+'</div>'});
+    (d.codes||[]).forEach(c=>{const w=ws[c.org];x+='<div class="it"><b>'+esc(c.org)+'</b><code style="font-size:16px;letter-spacing:2px">'+esc(c.code)+'</code>'+(w&&w.published?'<span class="tag pub">كلمة منشورة</span>':w&&w.has_draft?'<span class="tag">مسودة</span>':'<span class="tag">لا كلمة</span>')+'<button class="b p" data-wword="'+esc(c.org)+'">'+(w&&(w.published||w.has_draft)?'تعديل الكلمة':'كتابة الكلمة')+'</button><button class="b" data-reset="'+esc(c.org)+'">رمز جديد</button>'+(w&&w.published?'<button class="b d" data-hide="'+esc(c.org)+'">إخفاء الكلمة</button>':'')+'</div>'});
     T.innerHTML=x+'</div>';
-    T.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.reset&&confirm('توليد رمز جديد لـ'+b.dataset.reset+'؟'))admCall('book_code_reset',{p_org:b.dataset.reset},'تم توليد رمز جديد').catch(()=>{});else if(b.dataset.hide&&confirm('إخفاء الكلمة المنشورة؟ تبقى مسودتها لدى الأخصائيات.'))admCall('book_word_hide',{p_org:b.dataset.hide},'أُخفيت الكلمة').catch(()=>{})};
+    T.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.wword){adminWord(b.dataset.wword);return}if(b.dataset.reset&&confirm('توليد رمز جديد لـ'+b.dataset.reset+'؟'))admCall('book_code_reset',{p_org:b.dataset.reset},'تم توليد رمز جديد').catch(()=>{});else if(b.dataset.hide&&confirm('إخفاء الكلمة المنشورة؟ تبقى مسودتها لدى الأخصائيات.'))admCall('book_word_hide',{p_org:b.dataset.hide},'أُخفيت الكلمة').catch(()=>{})};
   }else{
     const nd=(d.activities||[]).filter(a=>a.is_demo).length,no=(d.orgs||[]).filter(o=>o.is_demo).length;
     T.innerHTML='<p class="note">المحتوى التجريبي الحالي: '+AR(no)+' مؤسسات، و'+AR(nd)+' أنشطة، وكلمات مشرفات تجريبية، وفيديو تجريبي لكلمة رئيس القسم. عند جاهزية المواد الحقيقية احذفه بضغطة واحدة. أي عنصر تعدّله يتحوّل إلى محتوى حقيقي ولا يُحذف.</p><div class="btns"><button class="b d" id="purge">حذف كل المحتوى التجريبي</button></div>';
@@ -984,7 +1103,7 @@ function admActForm(T,a,orgNames){
   a=a||{org:orgNames[0]||'',title:'',kind:'',goal:'',did:'',learned:'',media:[],published:false,sort:0};
   const media=(a.media||[]).map(m=>Object.assign({},m));
   T.innerHTML='<div class="f"><div class="row2"><label>المؤسسة<select id="eOrg">'+orgNames.map(o=>'<option '+(o===a.org?'selected':'')+'>'+esc(o)+'</option>').join('')+'</select></label><label>نوع النشاط<input id="eKind" maxlength="30" value="'+esc(a.kind)+'" placeholder="إرشاد جماعي، حملة توعوية…"></label></div>'+
-   '<label>عنوان النشاط<input id="eTitle" maxlength="140" value="'+esc(a.title)+'"></label>'+
+   '<label>الطالبة المنفّذة (الأحرف الأولى، أو الاسم كاملاً بموافقتها)<input id="eStudent" maxlength="60" value="'+esc(a.student||'')+'" placeholder="مثال: ر. م."></label>'+'<label>عنوان النشاط<input id="eTitle" maxlength="140" value="'+esc(a.title)+'"></label>'+
    '<label>هدف النشاط<textarea id="eGoal" rows="3">'+esc(a.goal)+'</textarea></label><label>ما قامت به الطالبة<textarea id="eDid" rows="4">'+esc(a.did)+'</textarea></label><label>ما تعلّمته<textarea id="eLearn" rows="3">'+esc(a.learned)+'</textarea></label>'+
    '<div><div style="font:600 13px \'IBM Plex Sans Arabic\';margin-bottom:6px">الصور والفيديو المعتمدة</div><div class="mlist" id="eMedia"></div><label class="note" style="margin-top:8px">إضافة ملفات <input type="file" id="eFiles" multiple accept="image/*,video/mp4,video/webm"></label></div>'+
    '<div class="row2"><label class="note"><span><input type="checkbox" id="ePub" '+(a.published?'checked':'')+'> منشور للزوار (معتمد للنشر)</span></label><label>الترتيب<input type="number" id="eSort" value="'+(a.sort||0)+'"></label></div>'+
@@ -996,7 +1115,8 @@ function admActForm(T,a,orgNames){
   $('#eFiles').onchange=async e=>{const fs=[...e.target.files];$('#eMsg').textContent='جارٍ رفع '+AR(fs.length)+' ملف…';for(const f of fs){try{const u=await upload(f,'act');media.push({type:f.type.indexOf('video')===0?'video':'image',src:u,cap:''});drawM()}catch(er){toast(errMsg(er))}}$('#eMsg').textContent='';e.target.value=''};
   $('#eBack').onclick=()=>{ADM.edit=null;admRender()};
   $('#eSave').onclick=async()=>{const t=$('#eTitle').value.trim();if(!t){$('#eMsg').className='msg err';$('#eMsg').textContent='العنوان مطلوب.';return}
-    try{await admCall('book_activity_save',{p_id:a.id||null,p_org:$('#eOrg').value,p_title:t,p_kind:$('#eKind').value,p_goal:$('#eGoal').value,p_did:$('#eDid').value,p_learned:$('#eLearn').value,p_media:media,p_published:$('#ePub').checked,p_sort:+$('#eSort').value||0},'حُفظ النشاط');ADM.edit=null;admRender()}catch(e){}};
+    try{const newId=await rpc('book_activity_save',{p_pass:ADM.pass,p_id:a.id||null,p_org:$('#eOrg').value,p_title:t,p_kind:$('#eKind').value,p_goal:$('#eGoal').value,p_did:$('#eDid').value,p_learned:$('#eLearn').value,p_media:media,p_published:$('#ePub').checked,p_sort:+$('#eSort').value||0});
+      await admCall('book_activity_student',{p_id:newId,p_student:$('#eStudent').value},'حُفظ النشاط');ADM.edit=null;admRender()}catch(e){toast(errMsg(e),4000)}};
 }
 
 /* ===== head of department / coordinator upload their own word with a personal code ===== */
@@ -1012,7 +1132,7 @@ function openLead(who){
     try{const H=await rpc('book_lead_get',{p_who:who,p_code:code});sset('lcode:'+who,code);leadForm(who,code,H||{})}catch(e){m.className='msg err';m.textContent=errMsg(e)}};
   $('#lGo').onclick=go;$('#lCode').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#lCode').focus(),60);
 }
-function leadForm(who,code,H){
+function leadForm(who,code,H){UPCTX={type:'lead',who,code};
   const W=WHO[who],NH=Object.assign({},H);
   $('#menBody').innerHTML='<div class="f">'+
     '<div class="row2"><label>الاسم<input id="lName" maxlength="80" value="'+esc(H.name||'')+'"></label><label>الصفة<input id="lRole" maxlength="120" value="'+esc(H.role||'')+'"></label></div>'+
@@ -1085,6 +1205,9 @@ $('#musOff').style.display='';
 
 /* ===== events ===== */
 $('#btnNext').onclick=()=>next();$('#btnPrev').onclick=()=>prev();
+// no right-click save / drag on photos and videos (a deterrent; screenshots cannot be blocked)
+document.addEventListener('contextmenu',e=>{if(e.target.closest('img,video,canvas,.card,.poster,.media-main'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.closest('img,video'))e.preventDefault()});
 $('#btnOpen').onclick=()=>goSpread(1);
 $('#btnToc').onclick=()=>openToc(!$('#toc').classList.contains('on'));
 $('#scrim').onclick=()=>openToc(false);
@@ -1152,6 +1275,9 @@ async function reload(){
   }
   window.__book={st,goSpread,goPage,goOrg,next,prev,get L(){return L},get PAGES(){return PAGES},three:()=>three};
   visitPing();
+  {const qa=new URLSearchParams(location.search);if(qa.get('admin')==='1'){try{localStorage.setItem('galAdmin','1')}catch(e){}history.replaceState(null,'',location.pathname);openAdmin()}
+   let isAdm=false;try{isAdm=localStorage.getItem('galAdmin')==='1'}catch(e){}if(isAdm)$('#btnAdmin').hidden=false}
+  {const at=new URLSearchParams(location.search).get('acad');if(at){acadOpen(at);try{history.replaceState(null,'',location.pathname)}catch(e){}}}
   // personal direct link: ?lead=head&k=xxxxxx opens the upload form straight away (nothing to type)
   {const lw=new URLSearchParams(location.search).get('lead'),lk=new URLSearchParams(location.search).get('k');
    if((lw==='head'||lw==='coord')&&lk){try{const H=await rpc('book_lead_get',{p_who:lw,p_code:lk});

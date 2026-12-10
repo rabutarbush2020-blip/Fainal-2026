@@ -199,6 +199,8 @@ body.simple #stage,body.simple #overlay,body.simple #vign,body.simple #intro{dis
 :focus-visible{outline:2px solid var(--g);outline-offset:2px}
 img,video{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media(max-width:640px){.bar .hide-s{display:none}.nav .where{min-width:120px}}
+/* ios-no-zoom: iPhone Safari zooms into fields under 16px */
+@supports (-webkit-touch-callout:none){input,textarea,select{font-size:16px!important}}
 </style>
 </head>
 <body>

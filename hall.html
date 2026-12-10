@@ -608,9 +608,9 @@ function stageTexture(){
     g.fillStyle='#EADFE3'; g.font='400 46px "IBM Plex Sans Arabic"';
     g.fillText((head&&head.title)?head.title:'قسم العلوم الاجتماعية · جامعة قطر', R, 470);
 
-    if(head&&(head.video_url||head.text)){
+    if(head&&(head.video_url||head.text||head.audio_url)){
       g.font='500 38px "Noto Kufi Arabic"';
-      const cta=head.video_url?'انقر لمشاهدة الكلمة':'انقر لقراءة الكلمة', cw=g.measureText(cta).width+112;
+      const cta=head.video_url?'انقر لمشاهدة الكلمة':head.audio_url&&!head.text?'انقر للاستماع إلى الكلمة':'انقر لقراءة الكلمة', cw=g.measureText(cta).width+112;
       g.fillStyle='rgba(201,169,106,.22)'; rrect(g,R-cw,560,cw,78,39); g.fill();
       g.strokeStyle='rgba(201,169,106,.78)'; g.lineWidth=2.4; g.stroke();
       g.fillStyle='#E9D9B4'; g.fillText(cta,R-82,608);
@@ -652,10 +652,11 @@ function openHead(){
   $('shName').textContent=head?.name||'كلمة رئيس القسم'; $('shOrg').textContent=head?.title||'';
   const m=$('shMedia'); m.innerHTML='';
   if(head?.video_url){const v=document.createElement('video');v.src=head.video_url;v.controls=true;v.playsInline=true;v.preload='metadata';m.appendChild(v);}
+  if(head?.audio_url){const a=document.createElement('audio');a.src=head.audio_url;a.controls=true;a.preload='metadata';a.style.width='100%';m.appendChild(a);}
   if(head?.photo_url){const im=new Image();im.src=head.photo_url;im.alt=head.name||'';im.onclick=()=>{$('zoomImg').src=head.photo_url;$('zoomOv').classList.add('show');};m.appendChild(im);}
   ['shTitleSec','shJourneySec','shHiSec','shCommentsSec'].forEach(id=>$(id).hidden=true); $('composer').hidden=true;
   $('shMsgSec').hidden=!head?.text; $('shMsg').textContent=head?.text||''; $('shMsgSec').querySelector('h3').textContent='نص الكلمة';
-  if(!head||(!head.text&&!head.video_url)){$('shMsgSec').hidden=false;$('shMsg').textContent='لم تُضَف كلمة رئيس القسم بعد.';}
+  if(!head||(!head.text&&!head.video_url&&!head.audio_url)){$('shMsgSec').hidden=false;$('shMsg').textContent='لم تُضَف كلمة رئيس القسم بعد.';}
   const hact=$('shActions'); hact.innerHTML='';
   if(supPass){$('shActionsSec').hidden=false;const hb=document.createElement('button');hb.className='btn';hb.textContent=(head&&(head.text||head.video_url))?'تعديل الكلمة':'أضف كلمة رئيس القسم';hb.onclick=()=>$('btnEditHead').click();hact.appendChild(hb);}
   else $('shActionsSec').hidden=true;

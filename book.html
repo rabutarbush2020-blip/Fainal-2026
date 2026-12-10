@@ -1139,14 +1139,19 @@ function leadForm(who,code,H){UPCTX={type:'lead',who,code};
   const W=WHO[who],NH=Object.assign({},H),ROLE={head:'رئيس قسم العلوم الاجتماعية',coord:'منسق التدريب الميداني'}[who],NAME={head:'د. محمد فرج رحيل',coord:'د. ماجدي محفوظ'}[who];
   $('#menBody').innerHTML='<div class="f">'+
     '<p style="margin:0;font-weight:700">'+esc(NAME)+' — '+esc(ROLE)+'</p>'+
-    '<p class="note" style="margin:0">يُرجى كتابة الكلمة <b>أو</b> رفع فيديو، ثم الضغط على «حفظ ونشر».</p>'+
-    '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend class="note">كلمة مكتوبة (يمكن كتابتها هنا أو لصقها)</legend><textarea id="lBody" rows="7" style="width:100%">'+esc(H.body||'')+'</textarea></fieldset>'+
-    '<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px" class="f"><legend class="note">كلمة فيديو</legend>'+
+    '<fieldset class="consent" style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend style="font-weight:700">يُرجى اختيار طريقة واحدة للكلمة:</legend>'+
+      '<label><input type="radio" name="lMode" value="text"> كلمة مكتوبة</label><label><input type="radio" name="lMode" value="audio"> كلمة صوتية</label><label><input type="radio" name="lMode" value="video"> كلمة فيديو</label></fieldset>'+
+    '<fieldset id="lfText" style="border:1px solid var(--line);border-radius:12px;padding:12px"><legend class="note">كلمة مكتوبة (يمكن كتابتها هنا أو لصقها)</legend><textarea id="lBody" rows="7" style="width:100%">'+esc(H.body||'')+'</textarea></fieldset>'+
+    '<fieldset id="lfAud" style="border:1px solid var(--line);border-radius:12px;padding:12px" class="f"><legend class="note">كلمة صوتية</legend>'+
+      '<div class="btns" style="margin:0;align-items:center"><button type="button" class="b" id="lRec">● تسجيل</button><button type="button" class="b" id="lAudPick">+ اختيار ملف صوتي</button><small class="note" id="lAudN"></small></div><input type="file" id="lAud" accept="audio/*" hidden>'+
+      '<small class="note"><b>مدة التسجيل لا تتجاوز ٣ دقائق</b>، ويتوقف التسجيل تلقائياً عندها. يُفضَّل التسجيل في مكان هادئ.</small><div id="lAudP"></div><div class="btns" style="margin:0"><button type="button" class="b d" id="lAudDel">حذف الصوت</button></div></fieldset>'+
+    '<fieldset id="lfVid" style="border:1px solid var(--line);border-radius:12px;padding:12px" class="f"><legend class="note">كلمة فيديو</legend>'+
       '<input type="file" id="lVid" accept="video/mp4,video/webm,video/quicktime" hidden><div class="btns" style="margin:0;align-items:center"><button type="button" class="b" id="lVidPick">+ اختيار فيديو</button><small class="note" id="lVidN"></small></div><small class="note"><b>مدة الفيديو لا تتجاوز ٣ دقائق</b>، ويُفضَّل تصويره بالهاتف بالجودة العادية (الحجم حتى ٨٠ م.ب).</small>'+
       '<div id="lVidP"></div><div class="btns" style="margin:0"><button type="button" class="b d" id="lVidDel">حذف الفيديو</button></div></fieldset>'+
     '<label class="note"><input type="checkbox" id="lPub" '+(H.published!==false?'checked':'')+'> تظهر للزوار</label>'+
     '<div class="msg" id="lMsg2" aria-live="polite"></div><div class="btns"><button class="b p" id="lSave">حفظ ونشر</button></div></div>';
   const st8=()=>{$('#lVidN').textContent=NH.video?'تم رفع الفيديو ✓':'';
+    $('#lAudDel').style.display=NH.audio?'':'none';$('#lAudP').innerHTML=NH.audio?'<audio controls preload="metadata" src="'+esc(NH.audio)+'" style="width:100%"></audio>':'';if(!REC)$('#lAudN').textContent=NH.audio?'تم رفع التسجيل ✓':'';
     $('#lVidDel').style.display=NH.video?'':'none';$('#lVidP').innerHTML=NH.video?'<video controls playsinline preload="metadata" src="'+esc(NH.video)+'" style="width:100%;max-height:240px;background:#000;border-radius:8px"></video>':''};
   const vdur=f=>new Promise(ok=>{try{const v=document.createElement('video'),u=URL.createObjectURL(f);v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(u);ok(v.duration||0)};v.onerror=()=>ok(0);v.src=u}catch(_){ok(0)}});
   const up=(id,key,max)=>{$('#'+id).onchange=async e=>{const f=e.target.files[0];if(!f)return;
@@ -1154,10 +1159,29 @@ function leadForm(who,code,H){UPCTX={type:'lead',who,code};
     const n=$('#'+id+'N');n.textContent='جارٍ الرفع… قد يستغرق الفيديو دقيقة';$('#lSave').disabled=true;
     try{NH[key]=await upload(f,'head');n.textContent='رُفع ✓';st8()}catch(er){n.textContent=errMsg(er)}finally{$('#lSave').disabled=false;e.target.value=''}}};
   up('lVid','video',80e6);$('#lVidPick').onclick=()=>$('#lVid').click();
+  const adur=f=>new Promise(ok=>{try{const a=document.createElement('audio'),u=URL.createObjectURL(f);a.preload='metadata';a.onloadedmetadata=()=>{URL.revokeObjectURL(u);ok(isFinite(a.duration)?a.duration:0)};a.onerror=()=>ok(0);a.src=u}catch(_){ok(0)}});
+  const putAud=async f=>{const n=$('#lAudN');n.textContent='جارٍ رفع التسجيل…';$('#lSave').disabled=true;
+    try{NH.audio=await upload(f,'voice');st8()}catch(er){n.textContent=errMsg(er)}finally{$('#lSave').disabled=false}};
+  $('#lAudPick').onclick=()=>$('#lAud').click();
+  $('#lAud').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+    if(f.size>25e6){toast('الملف الصوتي أكبر من ٢٥ م.ب',4000);return}
+    if(await adur(f)>200){toast('مدة التسجيل أطول من ٣ دقائق. يُرجى تقصيره ثم رفعه.',5000);return}
+    putAud(f)};
+  $('#lRec').onclick=()=>recAudio($('#lRec'),$('#lAudN'),putAud);
+  $('#lAudDel').onclick=()=>{NH.audio='';st8()};
+  /* one way only: written, voice or video */
+  let MODE=H.video?'video':H.audio?'audio':H.body?'text':'';
+  const showMode=()=>{const sh=(id,on)=>$(id).style.display=on?'':'none';sh('#lfText',MODE==='text');sh('#lfAud',MODE==='audio');sh('#lfVid',MODE==='video');sh('#lSave',!!MODE);
+    document.querySelectorAll('input[name=lMode]').forEach(r=>r.checked=r.value===MODE)};
+  document.querySelectorAll('input[name=lMode]').forEach(r=>r.onchange=()=>{if(REC)REC.stop();MODE=r.value;showMode()});showMode();
   $('#lVidDel').onclick=()=>{NH.video=NH.poster=NH.captions='';st8()};
   $('#lSave').onclick=async()=>{const m=$('#lMsg2');
     Object.assign(NH,{name:NAME,role:ROLE,title_line:H.title_line||W.title,body:$('#lBody').value.trim(),published:$('#lPub').checked});
-    if(NH.published&&!NH.body&&!NH.video&&!NH.audio){m.className='msg err';m.textContent='اكتب الكلمة أو ارفع فيديو قبل النشر.';return}
+    if(MODE!=='text')NH.body='';if(MODE!=='audio')NH.audio='';if(MODE!=='video')NH.video=NH.poster=NH.captions='';
+    const miss={text:!NH.body&&'يُرجى كتابة الكلمة قبل الحفظ.',audio:!NH.audio&&'يُرجى تسجيل الكلمة أو اختيار ملف صوتي قبل الحفظ.',video:!NH.video&&'يُرجى رفع الفيديو قبل الحفظ.'}[MODE];
+    if(NH.published&&miss){m.className='msg err';m.textContent=miss;return}
+    if(NH.published&&!NH.body&&!NH.video&&!NH.audio){m.className='msg err';m.textContent='يُرجى كتابة الكلمة أو تسجيلها صوتياً أو رفع فيديو قبل النشر.';return}
+    if(REC){m.className='msg err';m.textContent='أوقف التسجيل أولاً.';return}
     m.className='msg';m.textContent='جارٍ الحفظ…';
     try{await rpc('book_lead_save',{p_who:who,p_code:code,p_payload:NH});m.className='msg ok';m.textContent='حُفظت الكلمة وظهرت في المعرض.';
       await reload();setTimeout(()=>{closeOv('menOv');goPage(who==='head'?0:1)},800)}catch(e){m.className='msg err';m.textContent=errMsg(e)}};

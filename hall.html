@@ -263,6 +263,10 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 }
 @media (prefers-reduced-motion:reduce){.bk-leaf{transition:none}.bk-l.turn{animation:none}}
 @media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+/* btnHome-mobile: the way home stays clear and easy to tap on phones */
+#btnHome{background:var(--maroon);border-color:var(--maroon-2);min-height:40px}
+@media (max-width:760px){#btnHome{padding:8px 11px!important;gap:5px}#btnHome .lbl{display:inline!important;font-size:13px}#btnHome svg{width:18px!important;height:18px!important}}
+@media (max-width:420px){.brand{max-width:28vw}}
 /* ios-no-zoom: iPhone Safari zooms into fields under 16px */
 @supports (-webkit-touch-callout:none){input,textarea,select{font-size:16px!important}}
 </style>
@@ -281,6 +285,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 <div id="vig" aria-hidden="true"></div>
 
 <div id="top">
+  <a class="tbtn" id="btnHome" href="portal.html" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية للمعرض" style="pointer-events:auto;text-decoration:none"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg><span class="lbl">الرئيسية</span></a>
   <div class="brand"><span class="dot"></span><div><h1><span class="full">قاعة علم النفس · معرض إنجازات التدريب الميداني</span><span class="short">قاعة علم النفس</span></h1><small>برنامج علم النفس · قسم العلوم الاجتماعية · جامعة قطر</small></div></div>
   <span class="spacer"></span>
   <button class="tbtn" id="btnList" title="أقسام المعرض"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">الأقسام</span></button>
@@ -290,6 +295,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 
 <!-- قائمة المزيد -->
 <div class="menu" id="menuPanel" hidden>
+  <a class="mrow" href="portal.html" style="text-decoration:none;color:inherit"><span class="mi"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg></span>العودة إلى الصفحة الرئيسية</a>
   <button class="mrow" id="btnHead"><span class="mi"><svg viewBox="0 0 24 24"><path d="M21 5.5v8a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V16H5.5A2.5 2.5 0 0 1 3 13.5v-8A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5z"/><path d="M9.3 7.4v3.3M14.7 7.4v3.3"/></svg></span>كلمة رئيس القسم</button>
   <button class="mrow" id="btnMentors"><span class="mi"><svg viewBox="0 0 24 24"><path d="M16.5 3h-11A2.5 2.5 0 0 0 3 5.5v6A2.5 2.5 0 0 0 5.5 14H6v3.2L9.8 14h6.7A2.5 2.5 0 0 0 19 11.5v-6A2.5 2.5 0 0 0 16.5 3z"/><path d="M19.5 8.4A2.5 2.5 0 0 1 21 10.7v5.8a2.5 2.5 0 0 1-2.5 2.5H18v2.6L14.8 19h-2.3"/></svg></span>كلمات المشرفات الميدانيات</button>
   <button class="mrow" id="btnGuide"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.5M12 17h.01"/></svg></span>دليل الاستخدام</button>

@@ -296,14 +296,14 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 <!-- قائمة المزيد -->
 <div class="menu" id="menuPanel" hidden>
   <a class="mrow" href="portal.html" style="text-decoration:none;color:inherit"><span class="mi"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg></span>العودة إلى الصفحة الرئيسية</a>
-  <button class="mrow" id="btnHead"><span class="mi"><svg viewBox="0 0 24 24"><path d="M21 5.5v8a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V16H5.5A2.5 2.5 0 0 1 3 13.5v-8A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5z"/><path d="M9.3 7.4v3.3M14.7 7.4v3.3"/></svg></span>كلمة رئيس القسم</button>
+  <button class="mrow" id="btnHead"><span class="mi"><svg viewBox="0 0 24 24"><path d="M21 5.5v8a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.5V16H5.5A2.5 2.5 0 0 1 3 13.5v-8A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5z"/><path d="M9.3 7.4v3.3M14.7 7.4v3.3"/></svg></span>منصة القاعة</button>
   <button class="mrow" id="btnMentors"><span class="mi"><svg viewBox="0 0 24 24"><path d="M16.5 3h-11A2.5 2.5 0 0 0 3 5.5v6A2.5 2.5 0 0 0 5.5 14H6v3.2L9.8 14h6.7A2.5 2.5 0 0 0 19 11.5v-6A2.5 2.5 0 0 0 16.5 3z"/><path d="M19.5 8.4A2.5 2.5 0 0 1 21 10.7v5.8a2.5 2.5 0 0 1-2.5 2.5H18v2.6L14.8 19h-2.3"/></svg></span>كلمات المشرفات الميدانيات</button>
   <button class="mrow" id="btnGuide"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.8-.9 1.4v.5M12 17h.01"/></svg></span>دليل الاستخدام</button>
   <button class="mrow" id="btnSound" aria-pressed="false"><span class="mi"><svg id="icSoundOff" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/></svg><svg id="icSoundOn" viewBox="0 0 24 24" hidden><path d="M4 9v6h4l5 4V5L8 9zM17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/></svg></span><span id="soundLbl">تشغيل الصوت المحيطي</span></button>
   <button class="mrow" id="btnShare"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3M8 7l4-4 4 4"/></svg></span>نسخ رابط المعرض</button>
   <div class="msep"></div>
   <button class="mrow" id="btnStats" hidden><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>إحصاءات الزيارات</button>
-  <button class="mrow" id="btnEditHead" hidden><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></span>تحرير كلمة رئيس القسم</button>
+  <button class="mrow" id="btnEditHead" hidden style="display:none!important"><span class="mi"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg></span>تحرير كلمة رئيس القسم</button>
   <button class="mrow" id="btnSup"><span class="mi"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></span><span id="supLbl">دخول المشرفة الأكاديمية</span></button>
 </div>
 <div class="sup-tag" id="supTag">وضع المشرفة</div>
@@ -603,16 +603,16 @@ function stageTexture(){
     g.direction='rtl'; g.textAlign='right';
     const R=w-90;
     g.font='500 36px "Noto Kufi Arabic"';
-    const badge='كلمة الافتتاح', bw=g.measureText(badge).width+64;
+    const badge='مرحباً بكم', bw=g.measureText(badge).width+64;
     g.fillStyle='rgba(255,255,255,.13)'; rrect(g,R-bw,86,bw,66,33); g.fill();
     g.strokeStyle='rgba(255,255,255,.34)'; g.lineWidth=2; g.stroke();
     g.fillStyle='#fff'; g.fillText(badge,R-32,131);
 
     g.fillStyle='#fff'; g.font='600 104px "Noto Kufi Arabic"';
-    wrapText(g, (head&&head.name)?head.name:'كلمة رئيس القسم', R, 300, w-180, 124, 2);
+    wrapText(g, 'قاعة علم النفس', R, 300, w-180, 124, 2);
     g.fillStyle='#C9A96A'; g.fillRect(R-120,392,120,5);
     g.fillStyle='#EADFE3'; g.font='400 46px "IBM Plex Sans Arabic"';
-    g.fillText((head&&head.title)?head.title:'قسم العلوم الاجتماعية · جامعة قطر', R, 470);
+    g.fillText('برنامج علم النفس · قسم العلوم الاجتماعية · جامعة قطر', R, 470);
 
     if(head&&(head.video_url||head.text||head.audio_url)){
       g.font='500 38px "Noto Kufi Arabic"';
@@ -623,7 +623,7 @@ function stageTexture(){
       g.beginPath(); g.moveTo(R-cw+30,580); g.lineTo(R-cw+62,599); g.lineTo(R-cw+30,618); g.fill();
     }else{
       g.fillStyle='#A99DA2'; g.font='400 40px "IBM Plex Sans Arabic"';
-      g.fillText('سَتُعرض الكلمة هنا قريبًا', R, 596);
+      g.fillText('معرض إنجازات التدريب الميداني · خريف ٢٠٢٦', R, 596);
     }
   });
 }
@@ -653,7 +653,7 @@ function goToStage(openAfter){
   if(openAfter) openHead();
   syncStop(s=>s.kind==='stage');
 }
-function openHead(){
+function openHead(){ return; /* لا كلمة في القاعة */
   openRef=null; sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
   $('shName').textContent=head?.name||'كلمة رئيس القسم'; $('shOrg').textContent=head?.title||'';
   const m=$('shMedia'); m.innerHTML='';
@@ -668,7 +668,7 @@ function openHead(){
   else $('shActionsSec').hidden=true;
 }
 async function loadHead(){
-  try{const {data}=await sb.rpc('gallery_head_get');head=data?JSON.parse(data):null;}catch(_){head=null;}
+  head=null; /* كلمتا رئيس القسم والمنسق في الصفحة الرئيسية فقط */
   if(head&&head.photo_url&&!mentorImgs[head.photo_url]){
     await new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{mentorImgs[head.photo_url]=im;res();};im.onerror=()=>res();im.src=head.photo_url;});
   }
@@ -1039,7 +1039,7 @@ function buildStops(){
   mentorPlaques.forEach(r=>{const m=mentorOf(r.org);
     stops.push({kind:'mentor',org:r.org,label:'مشرفات '+orgName(r.org),sub:m?(m.mentor_name||'كلمة منشورة'):'بانتظار الكلمة'});});
   boothObjs.forEach((r,i)=>stops.push({kind:'booth',index:i,label:r.b.student_name,sub:orgName(r.b.org)}));
-  stops.push({kind:'stage',label:'منصة الافتتاح',sub:'كلمة رئيس القسم'});
+  stops.push({kind:'stage',label:'منصة القاعة',sub:'قاعة علم النفس'});
   stopIdx=0; buildMinimap(); updateWhere(); fillList();
 }
 /* --- مجسّم القاعة: نقطة لكل وقفة، والنقطة الداكنة موقع الزائرة --- */

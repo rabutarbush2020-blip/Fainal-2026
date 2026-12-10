@@ -196,6 +196,7 @@ footer .sp{margin-inline-start:auto}
 .lw .q:not(.open)::after{content:"";position:absolute;inset:auto 0 0 0;height:3.2em;background:linear-gradient(transparent,#fdfaf6)}
 .lw .more{align-self:flex-start;background:none;border:0;color:var(--maroon);font:600 13.5px var(--display);cursor:pointer;padding:0}
 .lw audio{width:100%}
+.lw .wait{margin:0;padding:26px 0;color:var(--muted);font:500 15px var(--display);border-block:1px dashed var(--line);text-align:center}
 .lw video{width:100%;max-height:420px;border-radius:6px;background:#000}
 .lw .mark{position:absolute;top:14px;left:18px;font:700 64px/1 "Amiri",serif;color:rgba(184,147,63,.25)}
 /* ios-no-zoom: iPhone Safari zooms into fields under 16px */
@@ -228,11 +229,11 @@ footer .sp{margin-inline-start:auto}
 </header>
 
 <!-- ============ كلمة رئيس القسم ومنسق التدريب الميداني ============ -->
-<section id="leadWords" hidden>
+<section id="leadWords">
   <div class="wrap rv">
     <div class="eyebrow">كلمات الافتتاح</div>
     <h2>كلمة رئيس القسم ومنسق التدريب الميداني</h2>
-    <div class="lw-grid" id="lwGrid"></div>
+    <div class="lw-grid" id="lwGrid"><article class="lw soon"><div class="kind">كلمة</div><p class="wait">تُنشر الكلمة قريباً</p><div class="who"><b>د. محمد فرج رحيل</b><span>رئيس قسم العلوم الاجتماعية · جامعة قطر</span></div></article><article class="lw soon"><div class="kind">كلمة</div><p class="wait">تُنشر الكلمة قريباً</p><div class="who"><b>د. ماجدي محفوظ</b><span>منسق التدريب الميداني بقسم العلوم الاجتماعية · جامعة قطر</span></div></article></div>
   </div>
 </section>
 
@@ -479,15 +480,15 @@ const STUDENTS_TOTAL=44;
 
   /* كلمتا رئيس القسم والمنسق في بداية الموقع (تظهر المنشورة فقط) */
   try{
-    const LW=[['head','د. محمد فرج رحيل','رئيس قسم العلوم الاجتماعية'],['coord','د. ماجدي محفوظ','منسق التدريب الميداني']];
-    const cards=LW.map(([k,nm,rl])=>{const H=book&&book[k];if(!H||H.published===false||!(H.body||H.audio||H.video))return '';
+    const LW=[['head','د. محمد فرج رحيل','رئيس قسم العلوم الاجتماعية'],['coord','د. ماجدي محفوظ','منسق التدريب الميداني بقسم العلوم الاجتماعية']];
+    const cards=LW.map(([k,nm,rl])=>{const H=book&&book[k];if(!H||H.published===false||!(H.body||H.audio||H.video))return '<article class="lw soon"><span class="mark" aria-hidden="true">”</span><div class="kind">كلمة</div><p class="wait">تُنشر الكلمة قريباً</p><div class="who"><b>'+nm+'</b><span>'+rl+' · جامعة قطر</span></div></article>';
       const kind=H.video?'كلمة مصوّرة':H.audio?'كلمة صوتية':'كلمة مكتوبة';
       let m='';
       if(H.video)m='<video controls playsinline preload="metadata" src="'+esc(H.video)+'"'+(H.poster?' poster="'+esc(H.poster)+'"':'')+'></video>';
       else if(H.audio)m='<audio controls preload="metadata" src="'+esc(H.audio)+'"></audio>';
       else m='<p class="q">'+esc(H.body)+'</p>'+(H.body.length>420?'<button class="more" type="button">اقرأ الكلمة كاملة</button>':'');
       return '<article class="lw"><span class="mark" aria-hidden="true">”</span><div class="kind">'+kind+'</div>'+m+'<div class="who"><b>'+esc(H.name||nm)+'</b><span>'+esc(H.role||rl)+' · جامعة قطر</span></div></article>'}).join('');
-    if(cards){$('lwGrid').innerHTML=cards;$('leadWords').hidden=false;
+    if(cards){$('lwGrid').innerHTML=cards;$('leadWords').hidden=false;if(location.hash==='#leadWords')setTimeout(()=>$('leadWords').scrollIntoView({behavior:'smooth'}),300);
       $('lwGrid').querySelectorAll('.lw').forEach(c=>{const q=c.querySelector('.q'),b=c.querySelector('.more');if(q&&!b)q.classList.add('open');if(b)b.onclick=()=>{q.classList.toggle('open');b.textContent=q.classList.contains('open')?'إخفاء':'اقرأ الكلمة كاملة'}})}
   }catch(_){}
   if(false && head && (head.text||head.name)){
